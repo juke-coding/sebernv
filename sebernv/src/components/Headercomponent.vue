@@ -4,7 +4,7 @@
         <h1>Laat een deskundige jouw plaatsbeschrijving opstellen</h1>
         <p>ISnv is uw expert voor plaatsbeschrijvingen van huurovereenkomsten & werken</p>
         <button class="header-button" @click="handlePlaatsbeschrijvingAanvragen">
-          Plaatsbeschrijving Aanvragen ⭢
+          PLAATSBESCHRIJVING AANGEVRAAGD ⭢
         </button>
       </div>
     </header>
@@ -29,17 +29,18 @@
     background-position: center;
     color: white;
     text-align: center;
-    padding: 100px 20px; /* Pas de padding aan naar wens */
+    padding: 170px 20px; /* Pas de padding aan naar wens */
   }
   
   .header-content {
-    max-width: 800px;
+    max-width: 1200px;
     margin: 0 auto;
   }
   
   h1 {
     font-size: 2.5rem;
-    margin-bottom: 20px;
+    margin-bottom: 40px;
+    font-weight: bold;
   }
   
   p {
@@ -49,12 +50,13 @@
   
   .header-button {
     border: solid white 1px;
-    padding: 15px 30px;
+    padding: 15px 40px;
     border-radius: 5px;
     cursor: pointer;
     font-size: 1rem;
     color: white;
     background-color: transparent;
+    margin-top: 15px;
   }
 
   .header-button:hover {

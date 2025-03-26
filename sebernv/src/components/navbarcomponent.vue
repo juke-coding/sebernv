@@ -42,8 +42,9 @@
     justify-content: space-between;
     align-items: center;
     background-color: white;
-    padding: 10px 20px;
+    padding: 10px 100px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-weight: bold;
   }
   
   .navbar-logo img {
@@ -58,17 +59,18 @@
   .navbar-links a {
     text-decoration: none;
     color: rgb(79, 79, 79);
-    margin: 0 20px;
+    margin: 0 25px;
     font-size: 20px;
   }
   
   .navbar-button {
     color: black;
-    padding: 10px 20px;
+    padding: 10px 40px;
     border: solid black 1px;
     cursor: pointer;
     font-size: 16px;
     background-color: white;
+    margin-left: 25px;
   }
   
  
