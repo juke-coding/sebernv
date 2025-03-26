@@ -1,130 +1,188 @@
 <template>
-    <footer class="footer">
-      <!-- Eerste rij: Logo, Navigatie, Social Media Icons -->
-      <div class="footer-row first-row">
-        <div class="footer-logo">
-          <img src="../assets/logo.png" alt="Logo" /> <!-- Pas het pad aan naar jouw logo -->
-        </div>
-        <nav class="footer-nav">
-          <a href="#">Diensten</a>
-          <a href="#">Tarieven</a>
-          <a href="#">Contact</a>
-        </nav>
-        <div class="footer-social">
-          <a href="#" class="social-icon">
-            <font-awesome-icon :icon="['fab', 'facebook']" />
-          </a>
-          <a href="#" class="social-icon">
-            <font-awesome-icon :icon="['fab', 'instagram']" />
-          </a>
-          <a href="#" class="social-icon">
-            <font-awesome-icon :icon="['fab', 'twitter']" />
-          </a>
-          <a href="#" class="social-icon">
-            <font-awesome-icon :icon="['fab', 'linkedin']" />
-          </a>
-        </div>
+  <footer class="footer">
+    <!-- Eerste rij: Logo, Navigatie, Social Media Icons -->
+    <div class="footer-row first-row">
+      <div class="footer-logo">
+        <img src="../assets/logo.png" alt="Logo" />
       </div>
-  
-      <!-- Tweede rij: Copyright -->
-      <div class="footer-row second-row">
-        <p>&copy; {{ currentYear }} . All Rights Reserved.
+      <nav class="footer-nav">
+        <a href="#">Diensten</a>
+        <a href="#">Tarieven</a>
+        <a href="#">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="#" class="social-icon">
+          <font-awesome-icon :icon="['fab', 'facebook']" />
+        </a>
+        <a href="#" class="social-icon">
+          <font-awesome-icon :icon="['fab', 'instagram']" />
+        </a>
+        <a href="#" class="social-icon">
+          <font-awesome-icon :icon="['fab', 'twitter']" />
+        </a>
+        <a href="#" class="social-icon">
+          <font-awesome-icon :icon="['fab', 'linkedin']" />
+        </a>
+      </div>
+    </div>
 
-</p>
-      </div>
-  
-      <!-- Derde rij: Built by Juke met een hartje -->
-      <div class="footer-row third-row">
-        <p>Built by Juke with <font-awesome-icon :icon="['fas', 'heart']" class="heart" /></p>
-      </div>
-    </footer>
-  </template>
-  
-  <script>
-  import { library } from '@fortawesome/fontawesome-svg-core';
-  import { faFacebook, faInstagram, faTwitter, faLinkedin } from '@fortawesome/free-brands-svg-icons';
-  import { faHeart } from '@fortawesome/free-solid-svg-icons'; // Importeer het hartje
-  import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-  
-  library.add(faFacebook, faInstagram, faTwitter, faLinkedin, faHeart);
-  
-  export default {
-    name: "Footer",
-    components: {
-      FontAwesomeIcon,
-    },
-    data() {
-      return {
-        currentYear: new Date().getFullYear(), // Huidige jaar dynamisch ophalen
-      };
-    },
-  };
-  </script>
-  
-  <style scoped>
-  /* Footer stijlen */
-  .footer {
-    background-color: #ffffff; /* Witte achtergrond */
-    padding: 40px 20px;
-    text-align: center;
-  }
-  
-  .footer-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 10px 0;
-  }
-  
+    <!-- Tweede rij: Copyright -->
+    <div class="footer-row second-row">
+      <p>&copy; {{ currentYear }} . All Rights Reserved.</p>
+    </div>
+
+    <!-- Derde rij: Built by Juke met een hartje -->
+    <div class="footer-row third-row">
+      <p>Built by Juke with <font-awesome-icon :icon="['fas', 'heart']" class="heart" /></p>
+    </div>
+  </footer>
+</template>
+
+<script>
+import { library } from '@fortawesome/fontawesome-svg-core';
+import { faFacebook, faInstagram, faTwitter, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faHeart } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+
+library.add(faFacebook, faInstagram, faTwitter, faLinkedin, faHeart);
+
+export default {
+  name: "Footer",
+  components: {
+    FontAwesomeIcon,
+  },
+  data() {
+    return {
+      currentYear: new Date().getFullYear(),
+    };
+  },
+};
+</script>
+
+<style scoped>
+/* Basis stijlen */
+.footer {
+  background-color: #ffffff;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+.first-row {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.footer-logo img {
+  height: 70px;
+  width: auto;
+  margin-bottom: 15px;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 20px;
+  flex-grow: 1;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: #333;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.footer-social {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.social-icon {
+  color: #333;
+  font-size: 24px;
+}
+
+.second-row,
+.third-row {
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.second-row p,
+.third-row p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.third-row .heart {
+  color: #4d4d4d; 
+}
+
+/* Responsieve aanpassingen */
+@media (max-width: 992px) {
   .first-row {
-    border-bottom: 1px solid #ddd; /* Lijn onder de eerste rij */
-    padding-bottom: 20px;
-    margin-bottom: 20px;
+    flex-direction: column;
+    gap: 20px;
   }
   
-  .footer-logo img {
-    height: 70px; /* Pas de grootte van het logo aan */
+  .footer-logo, 
+  .footer-nav, 
+  .footer-social {
+    width: 100%;
+    justify-content: center;
   }
   
   .footer-nav {
-    display: flex;
-    gap: 20px; /* Ruimte tussen de navigatielinks */
-    flex-grow: 1; /* Zorgt ervoor dat de navigatie de beschikbare ruimte inneemt */
-    justify-content: center; /* Centreer de navigatielinks */
-  }
-  
-  .footer-nav a {
-    text-decoration: none;
-    color: #333;
-    font-size: 16px;
+    order: 2;
   }
   
   .footer-social {
-    display: flex;
-    gap: 15px; /* Ruimte tussen de social media icons */
+    order: 3;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer {
+    padding: 30px 15px;
+  }
+  
+  .footer-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .footer-nav a {
+    font-size: 14px;
+  }
+  
+  .footer-logo img {
+    height: 50px;
   }
   
   .social-icon {
-    color: #333; /* Kleur van de icons */
-    font-size: 24px; /* Grootte van de icons */
-  }
-  
-  .second-row,
-  .third-row {
-    justify-content: center; /* Centreer de onderste rijen */
-    text-align: center;
+    font-size: 20px;
   }
   
   .second-row p,
   .third-row p {
-    margin: 0;
-    font-size: 14px;
-    color: #666;
+    font-size: 12px;
   }
-  
-  .third-row .heart {
-    color: #666; /* Rood hartje (pas de kleur aan naar wens) */
-  }
-  </style>
+}
+</style>
