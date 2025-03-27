@@ -68,13 +68,13 @@ export default {
 .service-item {
   flex: 1;
   position: relative;
-  min-width: 0; /* Voorkomt overflow problemen */
+  min-width: 0; 
 }
 
 .image-container {
   position: relative;
   height: 100%;
-  aspect-ratio: 3/4; /* Behoudt verhouding van staande afbeeldingen */
+  aspect-ratio: 3/4; 
 }
 
 .service-image {
@@ -95,11 +95,8 @@ export default {
   padding: clamp(8px, 2vw, 12px);
   font-size: clamp(0.9rem, 2.5vw, 1.1rem);
   font-weight: 500;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
 }
 
-/* Responsive aanpassingen */
 @media (max-width: 1024px) {
   .services-grid {
     gap: 1rem;

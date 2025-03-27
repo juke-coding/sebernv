@@ -17,7 +17,7 @@
   <style lang="scss" scoped>
   
   .offerte-aanvraag {
-    background-color: #a8a7a7;
+    background-color: #000000a6;
     padding: 0 20px;
     text-align: center;
     display: flex;
@@ -46,11 +46,10 @@
   
       .offerte-button {
         background-color: #ffffff;
-        color: white;
+        color: #636363;
         border: none;
         padding: 15px 15px;
         font-size: 15px;
-        border-radius: 5px;
         cursor: pointer;
         transition: background-color 0.3s ease;
         font-weight: 600;
@@ -59,16 +58,14 @@
         margin-top: 10px;
   
         &:hover {
-          background-color: #4d9be8;
+          background-color: darkgray;
+          color: white;
         }
       }
     }
   }
   
-  #kleuroffertetekst{
-    color: #444444;
-    font-weight: lighter;
-  }
+
   
   /* Responsive aanpassingen */
   @media (max-width: 768px) {

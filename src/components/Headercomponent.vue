@@ -15,7 +15,7 @@
     name: "Header",
     methods: {
       handlePlaatsbeschrijvingAanvragen() {
-        alert("Plaatsbeschrijving aangevraagd!"); // Voeg hier de logica toe voor de aanvraag
+        alert("Plaatsbeschrijving aangevraagd!"); 
       },
     },
   };
@@ -24,12 +24,12 @@
   <style scoped>
   /* Header stijlen */
   .header {
-    background-image: url("../assets/header-foto-1.png"); /* Pas het pad aan naar jouw achtergrondfoto */
+    background-image: url("../assets/header-foto-1.png"); 
     background-size: cover;
     background-position: center;
     color: white;
     text-align: center;
-    padding: 170px 20px; /* Pas de padding aan naar wens */
+    padding: 170px 20px; 
   }
   
   .header-content {
@@ -60,6 +60,8 @@
   }
 
   .header-button:hover {
-    background-color: grey;
+    backdrop-filter: blur(10px); 
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   }
   </style>
