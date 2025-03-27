@@ -74,8 +74,6 @@
             </div>
           </div>
   
-          <div class="form-separator"></div>
-  
           <button type="submit" class="submit-btn">Bericht verzenden</button>
         </form>
       </div>
@@ -148,6 +146,7 @@
   .contact-form {
     flex: 1;
     min-width: 300px;
+    padding-top: 40px;
   }
   
   h1 {
@@ -177,6 +176,7 @@
     display: block;
     margin-bottom: 0.5rem;
     font-weight: 500;
+    font-weight: bold;
   }
   
   .required {
@@ -199,7 +199,7 @@
   }
   
   .fixed-textarea {
-    height: 150px;
+    height: 100px;
     resize: none;
   }
   

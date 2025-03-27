@@ -15,7 +15,7 @@
   </script>
   
   <style lang="scss" scoped>
-  
+
   .offerte-aanvraag {
     background-color: #000000a6;
     padding: 0 20px;
@@ -24,7 +24,9 @@
     justify-content: center;
     align-items: center;
     min-height: 280px;
-  
+    margin-top: 50px;
+    margin-bottom: 50px;
+
     .offerte-content {
       max-width: 900px;
       margin: 0 auto;
