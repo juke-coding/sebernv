@@ -12,8 +12,8 @@
 
     <!-- Links en button aan de rechterkant -->
     <div class="navbar-links" :class="{ 'active': menuActive }">
-      <a href="#">Diensten</a>
-      <a href="#">Tarieven</a>
+      <a href="/">Diensten</a>
+      <router-link to="/tarieven">Tarieven</router-link>
       <a href="#">Contact</a>
       <button class="navbar-button" @click="handleKeuringAanvraag">
         Keuring <br>
