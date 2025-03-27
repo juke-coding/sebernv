@@ -96,6 +96,7 @@ export default {
   justify-content: center;
   flex-wrap: wrap;
   margin: 15px 0;
+  padding-right: 45px;
 }
 
 .footer-nav a {
