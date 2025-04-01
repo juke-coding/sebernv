@@ -3,24 +3,24 @@
     <!-- Eerste rij: Logo, Navigatie, Social Media Icons -->
     <div class="footer-row first-row">
       <div class="footer-logo">
-        <img src="../assets/logo.png" alt="Logo" />
+        <img src="../assets/logo.png" :alt="$t('footer.logoAlt')" class="logo-img" />
       </div>
       <nav class="footer-nav">
-        <a href="#">Diensten</a>
-        <a href="#">Tarieven</a>
-        <a href="#">Contact</a>
+        <a href="#" class="nav-link">{{ $t('footer.services') }}</a>
+        <a href="#" class="nav-link">{{ $t('footer.pricing') }}</a>
+        <a href="#" class="nav-link">{{ $t('footer.contact') }}</a>
       </nav>
       <div class="footer-social">
-        <a href="#" class="social-icon">
+        <a href="#" class="social-icon" :aria-label="$t('footer.social.facebook')">
           <font-awesome-icon :icon="['fab', 'facebook']" />
         </a>
-        <a href="#" class="social-icon">
+        <a href="#" class="social-icon" :aria-label="$t('footer.social.instagram')">
           <font-awesome-icon :icon="['fab', 'instagram']" />
         </a>
-        <a href="#" class="social-icon">
+        <a href="#" class="social-icon" :aria-label="$t('footer.social.twitter')">
           <font-awesome-icon :icon="['fab', 'twitter']" />
         </a>
-        <a href="#" class="social-icon">
+        <a href="#" class="social-icon" :aria-label="$t('footer.social.linkedin')">
           <font-awesome-icon :icon="['fab', 'linkedin']" />
         </a>
       </div>
@@ -28,12 +28,12 @@
 
     <!-- Tweede rij: Copyright -->
     <div class="footer-row second-row">
-      <p>&copy; {{ currentYear }} . All Rights Reserved.</p>
+      <p class="copyright">&copy; {{ currentYear }} {{ $t('footer.rightsReserved') }}</p>
     </div>
 
     <!-- Derde rij: Built by Juke met een hartje -->
     <div class="footer-row third-row">
-      <p>Built by Juke with <font-awesome-icon :icon="['fas', 'heart']" class="heart" /></p>
+      <p class="built-by">{{ $t('footer.builtBy', { company: 'Juke' }) }} <font-awesome-icon :icon="['fas', 'heart']" class="heart" /></p>
     </div>
   </footer>
 </template>
@@ -60,7 +60,6 @@ export default {
 </script>
 
 <style scoped>
-/* Basis stijlen */
 .footer {
   background-color: #ffffff;
   padding: 40px 20px;

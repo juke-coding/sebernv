@@ -1,132 +1,132 @@
 <template>
-    <div class="contact-container">
-      <div class="contact-info">
-        <h1>Je volgende project bespreken?</h1>
-        <p>Vul het formulier in of bel ons voor een gratis adviesgesprek.</p>
-        
-        <div class="contact-details">
-          <p><strong>Adres:</strong></p>
-          <p>België</p>
-          <p>Galgeveldstraat 88</p>
-          <p>B-3293 Diest</p>
-          <p>immoseber@yahoo.com</p>
-          <p>(+32)0493/376437</p>
-        </div>
-      </div>
-  
-      <div class="contact-form">
-        <form @submit.prevent="sendEmail">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Naam <span class="required">*</span></label>
-              <div class="input-wrapper">
-                <input type="text" id="name" v-model="formData.name" required>
-                <div class="input-line"></div>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="lastname">Achternaam <span class="required">*</span></label>
-              <div class="input-wrapper">
-                <input type="text" id="lastname" v-model="formData.lastname" required>
-                <div class="input-line"></div>
-              </div>
-            </div>
-          </div>
-  
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email <span class="required">*</span></label>
-              <div class="input-wrapper">
-                <input type="email" id="email" v-model="formData.email" required>
-                <div class="input-line"></div>
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="phone">Telefoon <span class="required">*</span></label>
-              <div class="input-wrapper">
-                <input type="tel" id="phone" v-model="formData.phone" required>
-                <div class="input-line"></div>
-              </div>
-            </div>
-          </div>
-  
-          <div class="form-group">
-            <label for="address">Adres</label>
-            <div class="input-wrapper">
-              <input type="text" id="address" v-model="formData.address">
-              <div class="input-line"></div>
-            </div>
-          </div>
-  
-          <div class="form-group">
-            <label for="subject">Onderwerp</label>
-            <div class="input-wrapper">
-              <input type="text" id="subject" v-model="formData.subject">
-              <div class="input-line"></div>
-            </div>
-          </div>
-  
-          <div class="form-group">
-            <label for="message">Bericht</label>
-            <div class="input-wrapper">
-              <textarea id="message" v-model="formData.message" class="fixed-textarea"></textarea>
-              <div class="input-line"></div>
-            </div>
-          </div>
-  
-          <button type="submit" class="submit-btn">Bericht verzenden</button>
-        </form>
+  <div class="contact-container">
+    <div class="contact-info">
+      <h1>{{ $t('contact.title') }}</h1>
+      <p>{{ $t('contact.subtitle') }}</p>
+      
+      <div class="contact-details">
+        <p><strong>{{ $t('contact.addressLabel') }}:</strong></p>
+        <p>{{ $t('contact.country') }}</p>
+        <p>{{ $t('contact.street') }}</p>
+        <p>{{ $t('contact.city') }}</p>
+        <p>{{ $t('contact.email') }}</p>
+        <p>{{ $t('contact.phone') }}</p>
       </div>
     </div>
-  </template>
-  
-  <script>
-  import emailjs from 'emailjs-com';
-  
-  export default {
-    name: 'ContactComponent',
-    data() {
-      return {
-        formData: {
-          name: '',
-          lastname: '',
-          email: '',
-          phone: '',
-          address: '',
-          subject: '',
-          message: ''
-        }
-      };
-    },
-    methods: {
-      sendEmail() {
-        emailjs.send(
-          'YOUR_SERVICE_ID',
-          'YOUR_TEMPLATE_ID',
-          this.formData,
-          'YOUR_USER_ID'
-        )
-        .then((response) => {
-          alert('Bericht succesvol verzonden!');
-          this.resetForm();
-        }, (error) => {
-          alert('Er is een fout opgetreden bij het verzenden: ', error);
-        });
-      },
-      resetForm() {
-        this.formData = {
-          name: '',
-          lastname: '',
-          email: '',
-          phone: '',
-          address: '',
-          subject: '',
-          message: ''
-        };
+
+    <div class="contact-form">
+      <form @submit.prevent="sendEmail">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">{{ $t('contactForm.firstName') }} <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="name" v-model="formData.name" required>
+              <div class="input-line"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="lastname">{{ $t('contactForm.lastName') }} <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="text" id="lastname" v-model="formData.lastname" required>
+              <div class="input-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">{{ $t('contactForm.email') }} <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="email" id="email" v-model="formData.email" required>
+              <div class="input-line"></div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="phone">{{ $t('contactForm.phone') }} <span class="required">*</span></label>
+            <div class="input-wrapper">
+              <input type="tel" id="phone" v-model="formData.phone" required>
+              <div class="input-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="address">{{ $t('contactForm.address') }}</label>
+          <div class="input-wrapper">
+            <input type="text" id="address" v-model="formData.address">
+            <div class="input-line"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">{{ $t('contactForm.subject') }}</label>
+          <div class="input-wrapper">
+            <input type="text" id="subject" v-model="formData.subject">
+            <div class="input-line"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="message">{{ $t('contactForm.message') }}</label>
+          <div class="input-wrapper">
+            <textarea id="message" v-model="formData.message" class="fixed-textarea"></textarea>
+            <div class="input-line"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">{{ $t('contactForm.submitButton') }}</button>
+      </form>
+    </div>
+  </div>
+</template>
+
+<script>
+import emailjs from 'emailjs-com';
+
+export default {
+  name: 'ContactComponent',
+  data() {
+    return {
+      formData: {
+        name: '',
+        lastname: '',
+        email: '',
+        phone: '',
+        address: '',
+        subject: '',
+        message: ''
       }
+    };
+  },
+  methods: {
+    sendEmail() {
+      emailjs.send(
+        'YOUR_SERVICE_ID',
+        'YOUR_TEMPLATE_ID',
+        this.formData,
+        'YOUR_USER_ID'
+      )
+      .then((response) => {
+        alert(this.$t('contactForm.successMessage'));
+        this.resetForm();
+      }, (error) => {
+        alert(this.$t('contactForm.errorMessage'));
+      });
+    },
+    resetForm() {
+      this.formData = {
+        name: '',
+        lastname: '',
+        email: '',
+        phone: '',
+        address: '',
+        subject: '',
+        message: ''
+      };
     }
-  };
-  </script>
+  }
+};
+</script>
   
   <style scoped>
   .contact-container {

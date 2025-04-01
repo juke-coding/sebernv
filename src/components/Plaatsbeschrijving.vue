@@ -2,43 +2,19 @@
   <div class="plaatsbeschrijving">
     <div class="header" @click="toggleContent">
       <h2>
-        Het belang van een plaatsbeschrijving bij
-        <a href="#">huur en werken</a>
+        {{ $t('placeDescription.titleBeforeLink') }}
+        <a href="#">{{ $t('placeDescription.linkText') }}</a>
       </h2>
       <span :class="{ open: isOpen }">&#9662;</span>
     </div>
     <div v-if="isOpen" class="content">
-      <p>
-        Een plaatsbeschrijving is verplicht voor alle huurcontracten die sinds 18 mei 2007
-        worden opgemaakt, behalve voor pachtovereenkomsten voor boerderijen en landbouwgronden.
-      </p>
-      <p>
-        Een gedetailleerde beschrijving van de huurwoning geeft aan - zowel aan het begin als op
-        het einde van het huurcontract - wie verantwoordelijk is voor eventuele schade wie zal
-        moeten vergoeden.
-      </p>
-      <p>
-        De tegenstelbare plaatsbeschrijving geeft je als eigenaar; maar ook als huurder bescherming
-        over de staat van de woning. De eventuele gebreken kunnen aan het licht komen voor of in
-        de loop van de duur van het huurcontract.
-      </p>
-      <p>
-        Bij het opmaken van een plaatsbeschrijf moeten eigenaar en huurder of een vertegenwoordiger
-        aanwezig zijn. Ze moeten ook door beiden ondertekend worden. De kosten hiervan kunnen
-        tussen eigenaar en huurder afgesproken worden.
-      </p>
-      <p>
-        Bij de registratie van het huurcontract moet de plaatsbeschrijving aan het huurcontract
-        worden toegevoegd.
-      </p>
-      <p>
-        Alle wijzigingen die er aan de woning worden aangebracht, kunnen vastgelegd worden in een
-        "aanhangsel"; deze wordt dan aan de plaatsbeschrijving toegevoegd.
-      </p>
-      <p>
-        Bij einde van het huurcontract moet je woning in zijn toestand waarin het zich bevond bij
-        begin van het huurcontract.
-      </p>
+      <p>{{ $t('placeDescription.paragraph1') }}</p>
+      <p>{{ $t('placeDescription.paragraph2') }}</p>
+      <p>{{ $t('placeDescription.paragraph3') }}</p>
+      <p>{{ $t('placeDescription.paragraph4') }}</p>
+      <p>{{ $t('placeDescription.paragraph5') }}</p>
+      <p>{{ $t('placeDescription.paragraph6') }}</p>
+      <p>{{ $t('placeDescription.paragraph7') }}</p>
     </div>
   </div>
 </template>

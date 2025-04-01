@@ -2,22 +2,26 @@
   <nav class="navbar">
     <!-- Logo aan de linkerkant -->
     <div class="navbar-logo">
-      <img src="../assets/logo.png" alt="Logo" /> 
+      <img src="../assets/logo.png" :alt="$t('navbar.logoAlt')" /> 
     </div>
 
     <!-- Hamburger menu voor mobiel -->
-    <button class="hamburger" @click="toggleMenu" aria-label="Menu">
-      <span class="hamburger-icon">☰</span>
+    <button class="hamburger" @click="toggleMenu">
+      ☰
     </button>
 
     <!-- Links en button aan de rechterkant -->
     <div class="navbar-links" :class="{ 'active': menuActive }">
-      <a href="/" @click="closeMenu">Diensten</a>
-      <router-link to="/tarieven" @click="closeMenu">Tarieven</router-link>
-      <a href="#" @click="closeMenu">Contact</a>
+      <a href="/">{{ $t('navbar.services') }}</a>
+      <router-link to="/tarieven">{{ $t('navbar.pricing') }}</router-link>
+      <a href="#">{{ $t('navbar.contact') }}</a>
       <button class="navbar-button" @click="handleKeuringAanvraag">
-        Keuring <br>
-        Aanvraag
+        {{ $t('navbar.inspectionRequest') }}
+      </button>
+      
+      <!-- Taalwisselknop -->
+      <button class="language-switcher" @click="switchLanguage">
+        {{ $t('navbar.language') }}
       </button>
     </div>
   </nav>
@@ -33,21 +37,45 @@ export default {
   },
   methods: {
     handleKeuringAanvraag() {
-      this.closeMenu();
-      alert("Keuring aangevraagd!"); 
+      alert(this.$t('navbar.inspectionRequestAlert')); 
     },
     toggleMenu() {
       this.menuActive = !this.menuActive;
     },
-    closeMenu() {
-      this.menuActive = false;
+    switchLanguage() {
+      const newLocale = this.$i18n.locale === 'nl' ? 'en' : 'nl';
+      this.$i18n.locale = newLocale;
+      localStorage.setItem('userLocale', newLocale); // Opslaan voor persistentie
     }
   },
+  mounted() {
+    // Taal herstellen bij laden
+    const savedLocale = localStorage.getItem('userLocale');
+    if (savedLocale) {
+      this.$i18n.locale = savedLocale;
+    }
+  }
 };
 </script>
 
 <style scoped>
-/* Basisstijlen */
+
+.language-switcher {
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 5px 10px;
+  margin-left: 15px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.language-switcher:hover {
+  background-color: #f5f5f5;
+}
+
+
 .navbar {
   display: flex;
   justify-content: space-between;
@@ -115,6 +143,15 @@ export default {
 }
 
 /* Responsieve aanpassingen */
+
+@media (max-width: 768px) {
+  .language-switcher {
+    margin: 10px 0 0 0;
+    width: 100%;
+    text-align: center;
+  }
+}
+
 @media (max-width: 992px) {
   .navbar {
     padding: 10px 3%;

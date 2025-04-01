@@ -1,13 +1,13 @@
 <template>
   <div class="services-container">
-    <h2 class="services-title">Onze diensten</h2>
-    <p class="services-description">Plaatsbeschrijvingen en online vastgoed marketing voor projectontwikkelaars</p>
+    <h2 class="services-title">{{ $t('services.title') }}</h2>
+    <p class="services-description">{{ $t('services.description') }}</p>
     
     <div class="services-grid">
       <div class="service-item" v-for="(service, index) in services" :key="index">
         <div class="image-container">
-          <img :src="service.image" :alt="service.title" class="service-image">
-          <div class="caption-overlay">{{ service.title }}</div>
+          <img :src="service.image" :alt="$t(service.altKey)" class="service-image">
+          <div class="caption-overlay">{{ $t(service.titleKey) }}</div>
         </div>
       </div>
     </div>
@@ -21,16 +21,19 @@ export default {
     return {
       services: [
         {
-          image: 'src/assets/hand-holding-key-outdoors.jpg', 
-          title: 'Plaatsbeschrijving huur'
+          image: 'src/assets/hand-holding-key-outdoors.jpg',
+          titleKey: 'services.items.rental.title',
+          altKey: 'services.items.rental.alt'
         },
         {
-          image: 'src/assets/elegant-building-supervisor-talking-builders-outside.jpg', 
-          title: 'Plaatsbeschrijving werken'
+          image: 'src/assets/elegant-building-supervisor-talking-builders-outside.jpg',
+          titleKey: 'services.items.construction.title',
+          altKey: 'services.items.construction.alt'
         },
         {
-          image: 'src/assets/table-with-blueprints-hands-holding-pencils.jpg', 
-          title: 'Online vastgoed marketing'
+          image: 'src/assets/table-with-blueprints-hands-holding-pencils.jpg',
+          titleKey: 'services.items.marketing.title',
+          altKey: 'services.items.marketing.alt'
         }
       ]
     }

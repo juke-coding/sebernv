@@ -1,18 +1,20 @@
 <template>
-    <div class="offerte-aanvraag">
-      <div class="offerte-content">
-        <h2>Plaatsbeschrijving op maat – snel en nauwkeurig.</h2>
-        <p>Benieuwd naar de kosten? Vraag nu een vrijblijvende offerte aan!</p>
-        <button class="offerte-button"><span id="kleuroffertetekst">Gratis offerte aanvragen</span></button>
-      </div>
+  <div class="offerte-aanvraag">
+    <div class="offerte-content">
+      <h2>{{ $t('quote.customTitle') }}</h2>
+      <p>{{ $t('quote.subtitle') }}</p>
+      <button class="offerte-button">
+        <span id="kleuroffertetekst">{{ $t('quote.buttonText') }}</span>
+      </button>
     </div>
-  </template>
-  
-  <script>
-  export default {
-    name: 'OfferteAanvraag'
-  }
-  </script>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'OfferteAanvraag'
+}
+</script>
   
   <style lang="scss" scoped>
 

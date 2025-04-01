@@ -1,6 +1,6 @@
 <template>
   <div class="text-container">
-    <p>Bent u van plan te huren of te verhuren? Dan is een plaatsbeschrijving vereist: een nauwkeurige schriftelijke weergave van de staat van de woning of het appartement. Dit is verplicht voor huurwoningen, terwijl het bij bouwwerken of de verkoop van een woning optioneel is.</p>
+    <p>{{ $t('introText.content') }}</p>
   </div>
 </template>
 

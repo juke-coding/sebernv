@@ -1,26 +1,26 @@
 <template>
-    <header class="header">
-      <div class="header-content">
-        <h1>Laat een deskundige jouw plaatsbeschrijving opstellen</h1>
-        <p>ISnv is uw expert voor plaatsbeschrijvingen van huurovereenkomsten & werken</p>
-        <button class="header-button" @click="handlePlaatsbeschrijvingAanvragen">
-          PLAATSBESCHRIJVING AANGEVRAAGD ⭢
-        </button>
-      </div>
-    </header>
-  </template>
-  
-  <script>
-  export default {
-    name: "Header",
-    methods: {
-      handlePlaatsbeschrijvingAanvragen() {
-        alert("Plaatsbeschrijving aangevraagd!"); 
-      },
+  <header class="header">
+    <div class="header-content">
+      <h1>{{ $t('header.title') }}</h1>
+      <p>{{ $t('header.subtitle') }}</p>
+      <button class="header-button" @click="handlePlaatsbeschrijvingAanvragen">
+        {{ $t('header.buttonText') }} ⭢
+      </button>
+    </div>
+  </header>
+</template>
+
+<script>
+export default {
+  name: "Header",
+  methods: {
+    handlePlaatsbeschrijvingAanvragen() {
+      alert(this.$t('header.alertMessage')); 
     },
-  };
-  </script>
-  
+  },
+};
+</script>
+
   <style scoped>
   /* Header stijlen */
   .header {
