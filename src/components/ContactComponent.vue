@@ -101,10 +101,10 @@ export default {
   methods: {
     sendEmail() {
       emailjs.send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
+        'service_1ov58i9',
+        'template_hq4agg3',
         this.formData,
-        'YOUR_USER_ID'
+        'YLpOmEI-1i1S7_iBr'
       )
       .then((response) => {
         alert(this.$t('contactForm.successMessage'));

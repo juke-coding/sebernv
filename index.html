@@ -1,28 +1,55 @@
 <!DOCTYPE html>
-<html lang="">
+<html lang="nl">
   <head>
     <meta charset="UTF-8">
     <link rel="icon" href="/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Seber NV</title>
+    
+    <!-- Google Analytics (vervang G-XXXXXXXXXX door je eigen ID) -->
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      
+      // Standaard uitschakelen tot toestemming
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'analytics_storage': 'denied',
+        'wait_for_update': 500 // Wacht 500ms op cookiebanner
+      });
+      
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX', { 
+        'anonymize_ip': true,
+        'allow_google_signals': false,
+        'allow_ad_personalization_signals': false
+      });
+    </script>
+    
+    <!-- Andere meta tags kunnen hier -->
   </head>
   <body>
     <div id="app"></div>
     <script type="module" src="src/main.js"></script>
-  </body>
-</html>
-<style>
-
-    @font-face {
+    
+    <style>
+      @font-face {
         font-family: "Public Sans Round";
         src: url("@/assets/fonts/PublicaSansRound-Lt.otf") format("opentype");
         font-display: swap;
-    }
+      }
 
-    body {
+      body {
         font-family: "Public Sans Round", sans-serif;
         margin: 0;
         padding: 0;
-    }
+        box-sizing: border-box;
+        color: #333; /* Standaard tekstkleur voor betere leesbaarheid */
+        line-height: 1.5; /* Betere leesbaarheid */
+      }
     
-</style>
+    </style>
+  </body>
+</html>

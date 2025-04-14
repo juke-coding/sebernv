@@ -63,7 +63,7 @@ export default {
     }
 
     a {
-      color: #67adf1;
+      color: #363636;
       text-decoration: none;
       font-weight: bold;
     }

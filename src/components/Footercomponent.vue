@@ -9,6 +9,7 @@
         <a href="#" class="nav-link">{{ $t('footer.services') }}</a>
         <a href="#" class="nav-link">{{ $t('footer.pricing') }}</a>
         <a href="#" class="nav-link">{{ $t('footer.contact') }}</a>
+        <router-link to="/coockiesbeleid" class="nav-link">{{ $t('footer.cookiePolicy') }}</router-link>
       </nav>
       <div class="footer-social">
         <a href="#" class="social-icon" :aria-label="$t('footer.social.facebook')">
@@ -105,6 +106,10 @@ export default {
   white-space: nowrap;
 }
 
+.footer-nav a:hover {
+  text-decoration: underline;
+}
+
 .footer-social {
   display: flex;
   gap: 15px;
@@ -166,6 +171,7 @@ export default {
   .footer-nav {
     flex-direction: column;
     gap: 10px;
+    padding-right: 0;
   }
   
   .footer-nav a {

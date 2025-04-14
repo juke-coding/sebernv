@@ -1,5 +1,5 @@
 <template>
-  <nav class="navbar">
+  <nav class="navbar" :class="{ 'hidden': !showNavbar, 'scrolled': isScrolled }">
     <!-- Logo aan de linkerkant -->
     <div class="navbar-logo">
       <img src="../assets/logo.png" :alt="$t('navbar.logoAlt')" /> 
@@ -15,16 +15,18 @@
       <a href="/">{{ $t('navbar.services') }}</a>
       <router-link to="/tarieven">{{ $t('navbar.pricing') }}</router-link>
       <a href="#">{{ $t('navbar.contact') }}</a>
+      
+      <!-- Taalwisselknop -->
+      <button class="language-switcher" @click="switchLanguage" :title="$t('navbar.changeLanguage')">
+        <span class="language-icon">{{ $i18n.locale === 'nl' ? 'NL' : 'EN' }}</span>
+      </button>
+      
       <button class="navbar-button" @click="handleKeuringAanvraag">
         {{ $t('navbar.inspectionRequest') }}
       </button>
-      
-      <!-- Taalwisselknop -->
-      <button class="language-switcher" @click="switchLanguage">
-        {{ $t('navbar.language') }}
-      </button>
     </div>
   </nav>
+  <div class="navbar-placeholder"></div>
 </template>
 
 <script>
@@ -32,8 +34,21 @@ export default {
   name: "Navbar",
   data() {
     return {
-      menuActive: false
+      menuActive: false,
+      showNavbar: true,
+      lastScrollPosition: 0,
+      isScrolled: false
     };
+  },
+  mounted() {
+    window.addEventListener('scroll', this.onScroll);
+    const savedLocale = localStorage.getItem('userLocale');
+    if (savedLocale) {
+      this.$i18n.locale = savedLocale;
+    }
+  },
+  beforeDestroy() {
+    window.removeEventListener('scroll', this.onScroll);
   },
   methods: {
     handleKeuringAanvraag() {
@@ -45,51 +60,65 @@ export default {
     switchLanguage() {
       const newLocale = this.$i18n.locale === 'nl' ? 'en' : 'nl';
       this.$i18n.locale = newLocale;
-      localStorage.setItem('userLocale', newLocale); // Opslaan voor persistentie
-    }
-  },
-  mounted() {
-    // Taal herstellen bij laden
-    const savedLocale = localStorage.getItem('userLocale');
-    if (savedLocale) {
-      this.$i18n.locale = savedLocale;
+      localStorage.setItem('userLocale', newLocale);
+    },
+    onScroll() {
+      const currentScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+      
+      // Bepaal of we naar beneden of boven scrollen
+      if (currentScrollPosition < 0) {
+        return;
+      }
+      
+      // Voeg een schaduw toe als we gescrolled hebben
+      this.isScrolled = currentScrollPosition > 10;
+      
+      // Verberg of toon navbar gebaseerd op scroll richting
+      if (Math.abs(currentScrollPosition - this.lastScrollPosition) < 60) {
+        return;
+      }
+      
+      this.showNavbar = currentScrollPosition < this.lastScrollPosition;
+      this.lastScrollPosition = currentScrollPosition;
     }
   }
 };
 </script>
 
 <style scoped>
-
-.language-switcher {
-  background: none;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 5px 10px;
-  margin-left: 15px;
-  cursor: pointer;
-  font-size: 14px;
-  transition: all 0.3s ease;
-}
-
-.language-switcher:hover {
-  background-color: #f5f5f5;
-}
-
-
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: white;
   padding: 10px 5%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   font-weight: bold;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   flex-wrap: wrap;
+  height: 80px;
+  box-sizing: border-box;
+}
+
+.navbar.scrolled {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar.hidden {
+  transform: translateY(-100%);
+}
+
+.navbar-placeholder {
+  height: 80px;
+  display: none;
 }
 
 .navbar-logo img {
-  height: 70px;
+  height: 60px;
   width: auto;
   max-width: 100%;
   transition: height 0.3s ease;
@@ -112,22 +141,39 @@ export default {
   color: #000;
 }
 
-.navbar-button {
+.language-switcher {
   color: black;
-  padding: 8px 20px;
+  padding: 8px 16px;
   border: solid black 1px;
   cursor: pointer;
   font-size: 16px;
   background-color: white;
   transition: all 0.3s ease;
   border-radius: 4px;
+  min-width: 50px;
+  text-align: center;
+  margin-right: 10px;
 }
 
-.navbar-button:hover {
+.language-switcher:hover {
   background-color: #f0f0f0;
 }
 
-/* Hamburger menu */
+.navbar-button {
+  color: white;
+  padding: 8px 20px;
+  border: solid black 1px;
+  cursor: pointer;
+  font-size: 16px;
+  background-color: black;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.navbar-button:hover {
+  background-color: #333;
+}
+
 .hamburger {
   display: none;
   background: none;
@@ -138,27 +184,19 @@ export default {
   z-index: 1001;
 }
 
-.hamburger-icon {
-  display: block;
-}
-
 /* Responsieve aanpassingen */
-
-@media (max-width: 768px) {
-  .language-switcher {
-    margin: 10px 0 0 0;
-    width: 100%;
-    text-align: center;
-  }
-}
-
 @media (max-width: 992px) {
   .navbar {
     padding: 10px 3%;
+    height: 70px;
+  }
+  
+  .navbar-placeholder {
+    height: 70px;
   }
   
   .navbar-logo img {
-    height: 60px;
+    height: 50px;
   }
   
   .navbar-links {
@@ -169,8 +207,10 @@ export default {
     font-size: 16px;
   }
   
+  .language-switcher,
   .navbar-button {
-    padding: 6px 15px;
+    font-size: 15px;
+    padding: 6px 12px;
   }
 }
 
@@ -194,7 +234,7 @@ export default {
     transition: right 0.3s ease;
     z-index: 1000;
     justify-content: flex-start;
-    gap: 20px;
+    gap: 15px;
   }
   
   .navbar-links.active {
@@ -209,25 +249,44 @@ export default {
     border-bottom: 1px solid #f0f0f0;
   }
   
-  .navbar-button {
-    margin: 20px 0 0 0;
-    width: 90%;
+  .language-switcher {
+    order: 1;
+    margin: 15px 0 0 0;
+    width: 100%;
     text-align: center;
-    padding: 12px;
+  }
+  
+  .navbar-button {
+    order: 2;
+    margin: 10px 0 0 0;
+    width: 100%;
+  }
+
+  .navbar {
+    height: 60px;
+  }
+
+  .navbar-placeholder {
+    height: 60px;
   }
 
   .navbar-logo img {
-    height: 55px;
+    height: 45px;
   }
 }
 
 @media (max-width: 480px) {
   .navbar {
     padding: 10px 15px;
+    height: 50px;
+  }
+
+  .navbar-placeholder {
+    height: 50px;
   }
 
   .navbar-logo img {
-    height: 50px;
+    height: 40px;
   }
 
   .navbar-links {
@@ -235,27 +294,17 @@ export default {
   }
 }
 
-/* Animaties en toegankelijkheid */
 .navbar-links a:focus,
 .navbar-button:focus,
-.hamburger:focus {
+.hamburger:focus,
+.language-switcher:focus {
   outline: 2px solid #0056b3;
   outline-offset: 2px;
 }
 
-/* Donkere overlay wanneer menu open is */
-.navbar-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 999;
-}
-
-.navbar-overlay.active {
-  display: block;
+@media (min-width: 769px) {
+  .navbar-placeholder {
+    display: block;
+  }
 }
 </style>

@@ -4,6 +4,7 @@ const messages = {
   en: {
     // Compatibele structuur met originele keys
     footer: {
+      cookiePolicy: "Cookie Policy",
       logoAlt: "Company Logo",
       services: "Services",
       pricing: "Pricing",
@@ -91,6 +92,123 @@ const messages = {
       successMessage: "Message sent successfully!",
       errorMessage: "An error occurred while sending: "
     },
+    "pricing": {
+    "title": "Pricing",
+    "subtitle": "Clear property descriptions without surprises",
+    "propertyType": "Property type",
+    "priceExclVat": "Price per item (excl. VAT)",
+    "priceInclVat": "Price per item (incl. 21% VAT)",
+    "garage": "Garage*",
+    "studio": "Studio / student room",
+    "oneBedroom": "1-bedroom apartment",
+    "twoBedroom": "2-bedroom apartment",
+    "threeBedroom": "3-bedroom apartment",
+    "fourBedroom": "4-bedroom apartment",
+    "duplex": "Duplex apartment",
+    "rowHouse": "Terraced house",
+    "semiDetached": "Semi-detached house",
+    "bungalow": "Bungalow",
+    "detachedHouse": "Detached house / villa",
+    "commercial": "Commercial property*",
+    "quote": "Quote",
+    "contactForQuote": "Contact us for a free quote",
+    "extraOptions": "Extra options",
+    "option": "Option",
+    "extraBathroom": "Extra bathroom / bedroom",
+    "furnitureInventory": "Furniture inventory",
+    "householdItems": "Small household items inventory",
+    "combinedInventory": "A+B inventory",
+    "leaseRegistration": "Lease registration",
+    "included": "included",
+    "garageIncluded": "Including garage with property",
+    "smokeDetectors": "Smoke detectors",
+    "numberOfDetectors": "Number of detectors",
+    "shipping": "Shipping by post",
+    "documentType": "Document type",
+    "a4BlackWhite": "A4 copy black/white",
+    "a4Color": "A4 color copy",
+    "colorEnvelope": "Color envelope",
+    "largeEnvelope": "Large envelope",
+    "registeredLetter": "Registered letter",
+    "regularLetter": "Regular letter",
+    "examplePrices": "Example prices for studio description",
+    "descriptionType": "Description type",
+    "tenantExclVat": "Tenant (excl. VAT)",
+    "tenantInclVat": "Tenant (incl. 21% VAT)",
+    "ownerExclVat": "Owner (excl. VAT)",
+    "ownerInclVat": "Owner (incl. 21% VAT)",
+    "entry": "Entry",
+    "exit": "Exit"
+  },
+  
+    "cookiePolicy": {
+      "title": "Privacy Policy",
+      "lastUpdated": "Last updated",
+      "introduction": {
+        "title": "Introduction",
+        "content": "Welcome to Fripole! We value your privacy and are committed to protecting your personal data. This privacy policy explains what data we collect, how we use it, and what your rights are."
+      },
+      "dataCollection": {
+        "title": "What data do we collect?",
+        "content": "We only collect data that you voluntarily provide to us, for example through our contact form. This may include:",
+        "items": {
+          "name": "Name",
+          "email": "Email address",
+          "message": "Message"
+        }
+      },
+      "dataUsage": {
+        "title": "How do we use your data?",
+        "content": "We use your data exclusively for the following purposes:",
+        "items": {
+          "contact": "To contact you in response to your message",
+          "analysis": "To analyze and improve our website"
+        }
+      },
+      "cookies": {
+        "title": "Cookies",
+        "content": "Our website uses cookies. Cookies are small text files stored on your device. We use the following types of cookies:",
+        "items": {
+          "functional": "Functional cookies",
+          "functionalDesc": "These are necessary for the website to function",
+          "analytical": "Analytical cookies",
+          "analyticalDesc": "These help us analyze website usage (e.g. via Google Analytics)"
+        },
+        "browserSettings": "You can disable cookies through your browser settings, but this may affect website functionality."
+      },
+      "rights": {
+        "title": "Your rights",
+        "items": {
+          "access": "Right of access: You can request an overview of the data we have about you",
+          "correction": "Right to rectification: You can ask us to correct inaccurate data",
+          "deletion": "Right to erasure: You can request deletion of your data",
+          "objection": "Right to object: You can object to the processing of your data"
+        },
+        "contact": "To exercise your rights, please contact us using the details below."
+      },
+      "dataSharing": {
+        "title": "Data sharing",
+        "content": "We do not share your data with third parties unless necessary for website operation (e.g. hosting provider) or when legally required."
+      },
+      "retention": {
+        "title": "Retention period",
+        "content": "We retain your data only as long as necessary for the purposes it was collected. For data provided through contact forms, we maintain a maximum retention period of 6 months."
+      },
+      "contact": {
+        "title": "Contact",
+        "content": "Do you have questions about this privacy policy or about how we use your data?",
+        "email": "Email",
+        "phone": "Phone"
+      }
+    },
+    "cookieBanner": {
+    "message": "We use cookies to enhance your experience. Read our",
+    "policyLink": "cookie policy",
+    "accept": "Accept",
+    "decline": "Decline"
+  },
+  
+  
 
     // Nieuwe gestructureerde keys voor toekomstige migratie
     _newStructure: {
@@ -102,6 +220,7 @@ const messages = {
   nl: {
     // Zelfde structuur als Engelse versie
     footer: {
+      cookiePolicy: "Cookiebeleid",
       logoAlt: "Bedrijfslogo",
       services: "Diensten",
       pricing: "Tarieven",
@@ -188,7 +307,121 @@ const messages = {
       submitButton: "Bericht verzenden",
       successMessage: "Bericht succesvol verzonden!",
       errorMessage: "Er is een fout opgetreden bij het verzenden: "
+    },
+    "pricing": {
+    "title": "Tarieven",
+    "subtitle": "Heldere plaatsbeschrijvingen zonder verrassingen",
+    "propertyType": "Vastgoedtype",
+    "priceExclVat": "Prijs per partij (excl. BTW)",
+    "priceInclVat": "Prijs per partij (incl. 21% BTW)",
+    "garage": "Garage*",
+    "studio": "Studio / studentenkamer",
+    "oneBedroom": "1-slaapkamerappartement",
+    "twoBedroom": "2-slaapkamerappartement",
+    "threeBedroom": "3-slaapkamerappartement",
+    "fourBedroom": "4-slaapkamerappartement",
+    "duplex": "Duplex appartement",
+    "rowHouse": "Rijwoning",
+    "semiDetached": "Halfopen bebouwing",
+    "bungalow": "Bungalow",
+    "detachedHouse": "Open bebouwing / villa",
+    "commercial": "Commercieel vastgoed*",
+    "quote": "Offerte",
+    "contactForQuote": "Contacteer ons vrijblijvend voor een offerte",
+    "extraOptions": "Extra opties",
+    "option": "Optie",
+    "extraBathroom": "Extra badkamer / slaapkamer",
+    "furnitureInventory": "Inventarisatie losstaande meubels",
+    "householdItems": "Inventarisatie kleine huishoudartikelen",
+    "combinedInventory": "A+B inventarisatie",
+    "leaseRegistration": "Registratie huurcontract",
+    "included": "inclusief",
+    "garageIncluded": "Opname garage bij vastgoed",
+    "smokeDetectors": "Rookdetectors",
+    "numberOfDetectors": "Aantal rookmelders",
+    "shipping": "Verzending plaatsbeschrijving per post",
+    "documentType": "Type document",
+    "a4BlackWhite": "A4 kopie zwart/wit",
+    "a4Color": "A4 kopie kleur",
+    "colorEnvelope": "Enveloppe kleur",
+    "largeEnvelope": "Enveloppe groot",
+    "registeredLetter": "Aangetekende brief",
+    "regularLetter": "Gewone brief",
+    "examplePrices": "Voorbeeldprijzen plaatsbeschrijving studio",
+    "descriptionType": "Type plaatsbeschrijving",
+    "tenantExclVat": "Huurder (excl. BTW)",
+    "tenantInclVat": "Huurder (incl. 21% BTW)",
+    "ownerExclVat": "Eigenaar (excl. BTW)",
+    "ownerInclVat": "Eigenaar (incl. 21% BTW)",
+    "entry": "Intredend",
+    "exit": "Uittredend"
+  },
+  "cookiePolicy": {
+    "title": "Privacyverklaring",
+    "lastUpdated": "Laatst bijgewerkt",
+    "introduction": {
+      "title": "Inleiding",
+      "content": "Welkom bij Fripole! Wij hechten veel waarde aan uw privacy en zijn toegewijd om uw persoonlijke gegevens te beschermen. In deze privacyverklaring leggen wij uit welke gegevens wij verzamelen, hoe wij deze gebruiken en wat uw rechten zijn."
+    },
+    "dataCollection": {
+      "title": "Welke gegevens verzamelen wij?",
+      "content": "Wij verzamelen alleen de gegevens die u vrijwillig aan ons verstrekt, bijvoorbeeld via ons contactformulier. Dit kunnen de volgende gegevens zijn:",
+      "items": {
+        "name": "Naam",
+        "email": "E-mailadres",
+        "message": "Bericht"
+      }
+    },
+    "dataUsage": {
+      "title": "Hoe gebruiken wij uw gegevens?",
+      "content": "Wij gebruiken uw gegevens uitsluitend voor de volgende doeleinden:",
+      "items": {
+        "contact": "Om contact met u op te nemen naar aanleiding van uw bericht",
+        "analysis": "Om onze website te analyseren en te verbeteren"
+      }
+    },
+    "cookies": {
+      "title": "Cookies",
+      "content": "Onze website maakt gebruik van cookies. Cookies zijn kleine tekstbestanden die op uw apparaat worden opgeslagen. Wij gebruiken de volgende soorten cookies:",
+      "items": {
+        "functional": "Functionele cookies",
+        "functionalDesc": "Deze zijn noodzakelijk voor de werking van de website",
+        "analytical": "Analytische cookies",
+        "analyticalDesc": "Deze helpen ons om het gebruik van de website te analyseren (bijv. via Google Analytics)"
+      },
+      "browserSettings": "U kunt cookies uitschakelen via uw browserinstellingen, maar dit kan de functionaliteit van de website beïnvloeden."
+    },
+    "rights": {
+      "title": "Uw rechten",
+      "items": {
+        "access": "Recht op inzage: U kunt ons vragen om een overzicht van de gegevens die wij over u hebben",
+        "correction": "Recht op correctie: U kunt ons vragen om onjuiste gegezen te corrigeren",
+        "deletion": "Recht op verwijdering: U kunt ons vragen om uw gegevens te verwijderen",
+        "objection": "Recht op bezwaar: U kunt bezwaar maken tegen het gebruik van uw gegevens"
+      },
+      "contact": "Neem voor het uitoefenen van uw rechten contact met ons op via onderstaande contactgegevens."
+    },
+    "dataSharing": {
+      "title": "Delen van gegevens",
+      "content": "Wij delen uw gegevens niet met derden, tenzij dit noodzakelijk is voor de werking van onze website (bijv. hostingprovider) of als wij hiertoe wettelijk verplicht zijn."
+    },
+    "retention": {
+      "title": "Bewaartermijn",
+      "content": "Wij bewaren uw gegevens niet langer dan noodzakelijk is voor de doeleinden waarvoor zij zijn verzameld. Voor gegevens die via het contactformulier zijn verstrekt, hanteren wij een bewaartermijn van maximaal 6 maanden."
+    },
+    "contact": {
+      "title": "Contact",
+      "content": "Heeft u vragen over deze privacyverklaring of over het gebruik van uw gegevens?",
+      "email": "E-mail",
+      "phone": "Telefoon"
     }
+  },
+  "cookieBanner": {
+    "message": "Wij gebruiken cookies om uw ervaring te verbeteren. Lees ons",
+    "policyLink": "cookiebeleid",
+    "accept": "Accepteren",
+    "decline": "Weigeren"
+  }
   }
 }
 
