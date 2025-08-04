@@ -63,9 +63,19 @@
             </div>
           </form>
 
+          <!-- Nieuwe bevestigingsweergave -->
           <div v-else class="confirmation-message">
-            {{ $t('offerRequest.confirmationMessage') }}
-            <button @click="closeModal">{{ $t('offerRequest.buttons.close') }}</button>
+            <div class="confirmation-icon">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="10" stroke="#2a7f2a" stroke-width="2" fill="#e9fbe9" />
+                <path d="M7 12.5l3 3 7-7" stroke="#2a7f2a" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>{{ $t('offerRequest.confirmationTitle') }}</h3>
+            <p class="confirmation-text">{{ $t('offerRequest.confirmationMessage') }}</p>
+            <button class="confirmation-close-btn" @click="closeModal">
+              {{ $t('offerRequest.buttons.close') }}
+            </button>
           </div>
         </div>
       </div>
@@ -140,12 +150,7 @@ export default {
       };
 
       emailjs
-          .send(
-              'service_l2ljj4f',
-              'template_k3x1jao',
-              templateParams,
-              'RHYx2vJiXKjoxS_81'
-          )
+          .send('service_l2ljj4f', 'template_k3x1jao', templateParams, 'RHYx2vJiXKjoxS_81')
           .then(() => {
             this.submitting = false;
             this.confirmation = true;
@@ -291,13 +296,77 @@ button[type="submit"]:disabled {
   background: #eff0fe;
 }
 
+/* Nieuwe confirmation-styling */
 .confirmation-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
   text-align: center;
-  font-weight: 600;
-  font-size: 1.2rem;
   color: #2a7f2a;
-  margin-top: 20px;
-  line-height: 1.4;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.confirmation-icon {
+  margin-bottom: 16px;
+  animation: popIn 0.4s ease-out;
+}
+
+.confirmation-icon svg {
+  width: 64px;
+  height: 64px;
+}
+
+.confirmation-message h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #2a7f2a;
+}
+
+.confirmation-text {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 20px;
+  max-width: 420px;
+}
+
+.confirmation-close-btn {
+  background-color: #2a7f2a;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.confirmation-close-btn:hover {
+  background-color: #226b22;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 @media (max-width: 640px) {
@@ -321,7 +390,6 @@ button[type="submit"]:disabled {
 </style>
 
 <style>
-/* Transition styles - must not be scoped */
 .fade-modal-enter-active,
 .fade-modal-leave-active {
   transition: opacity 0.3s ease;

@@ -86,8 +86,6 @@ export default {
 
 .main-content {
   flex: 1;
-  padding: 20px 0;
 }
-
 
 </style>

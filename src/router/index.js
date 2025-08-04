@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import TarievenView from '@/views/TarievenView.vue'
-import CookiesBeleid from '@/views/CookiesBeleid.vue' // Let op: correcte spelling
+import CookiesBeleid from '@/views/CookiesBeleid.vue'
 import NotFound from '@/views/NotFound.vue'
 
 const routes = [

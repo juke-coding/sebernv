@@ -101,13 +101,13 @@ const messages = {
           title: "Property description - What exactly do we do?",
           subtitle: "Your legal security starts with an accurate property description.",
           content: "A property description is a detailed inventory of the condition of a house or building at the time of rental or sale transfer. This document protects both the tenant and the landlord in case of disputes about damage.",
-          subtitleStyle: { maxWidth: '300px' }
+          subtitleStyle: {maxWidth: '300px'}
         },
         {
           title: "Online real estate marketing - More reach online",
           subtitle: "From foundation to sale: online reach for every construction project.",
           content: "We provide professional online promotion of real estate projects: websites, advertisements, social media and more. Visibility where it counts.",
-          subtitleStyle: { maxWidth: '300px' }
+          subtitleStyle: {maxWidth: '300px'}
         }
       ]
     },
@@ -136,28 +136,29 @@ const messages = {
       title: "Request a Quote",
       labels: {
         name: "Name",
-        email: "Email",
-        phone: "Phone",
-        propertyType: "Property Type",
+        email: "Email address",
+        phone: "Phone number",
+        propertyType: "Property type",
         location: "Location",
-        surface: "Surface",
-        date: "Date",
+        surface: "Surface area (optional)",
+        date: "Preferred date",
         notes: "Notes",
       },
       propertyOptions: {
-        select: "Select an option",
+        select: "Select property type",
         apartment: "Apartment",
         house: "House",
-        commercial: "Commercial",
+        commercial: "Commercial property",
       },
-      disclaimer: "We treat your data confidentially and only use it for this request.",
+      disclaimer: "We will contact you as soon as possible after receiving your request.",
       buttons: {
         submit: "Submit",
         submitting: "Submitting...",
         cancel: "Cancel",
-        close: "Close",
+        close: "Close"
       },
-      confirmationMessage: "Thank you for your request! We will contact you shortly.",
+      confirmationTitle: "Request Sent Successfully!",
+      confirmationMessage: "Thank you for your request. We will get back to you as soon as possible."
     },
     pricing: {
       title: "Indicative prices for an entry & exit inspection report",
@@ -199,9 +200,83 @@ const messages = {
       common: {
         companyName: "ISnv"
       }
+    },
+    cookieBanner: {
+      message: "We use cookies to improve your experience. Read our",
+      policyLink: "cookie policy",
+      accept: "Accept",
+      decline: "Decline"
+    },
+    cookiePolicy: {
+      title: "Cookie Policy",
+      lastUpdated: "Last updated",
+      introduction: {
+        title: "Introduction",
+        content: "This cookie policy explains how IMMO SEBER NV uses cookies and similar technologies when you visit our website. By using our website, you consent to our use of cookies in accordance with this policy."
+      },
+      dataCollection: {
+        title: "Data Collection",
+        content: "When you use our website, we may collect the following personal data:",
+        items: {
+          name: "Your name",
+          email: "Email address",
+          message: "Message content from contact forms"
+        }
+      },
+      dataUsage: {
+        title: "How We Use Your Data",
+        content: "The data we collect is used for the following purposes:",
+        items: {
+          contact: "To respond to your inquiries and provide services",
+          analysis: "To analyze website usage and improve our services"
+        }
+      },
+      cookies: {
+        title: "Types of Cookies We Use",
+        content: "We use different types of cookies on our website:",
+        items: {
+          functional: "Essential cookies",
+          functionalDesc: "These are necessary for the website to function properly and cannot be switched off.",
+          analytical: "Analytical cookies",
+          analyticalDesc: "These help us understand how visitors interact with our website by collecting anonymous information."
+        },
+        browserSettings: "You can manage your cookie preferences through your browser settings."
+      },
+      rights: {
+        title: "Your Rights",
+        items: {
+          access: "Right to access your personal data",
+          correction: "Right to correct inaccurate data",
+          deletion: "Right to request deletion of your data",
+          objection: "Right to object to data processing"
+        },
+        contact: "To exercise these rights, please contact us using the details below."
+      },
+      dataSharing: {
+        title: "Data Sharing",
+        content: "We do not sell or share your personal data with third parties, except as required by law or to provide requested services."
+      },
+      retention: {
+        title: "Data Retention",
+        content: "We retain your personal data only for as long as necessary to fulfill the purposes for which it was collected, unless a longer retention period is required by law."
+      },
+      contact: {
+        title: "Contact Us",
+        content: "If you have any questions about our cookie policy or your personal data, please contact us at:",
+        email: "Email",
+        phone: "Phone"
+      }
+    },
+    notFound: {
+      title: "Page not found",
+      description: "The page you're looking for doesn't exist or has been moved. Check the URL or go back to the homepage.",
+      homeLink: "Go to homepage",
+      pageTitle: "Page not found - 404",
+      metaDescription: "The page you're looking for was not found"
     }
   },
-  nl: {
+
+nl: {
     footer: {
       logoAlt: "Bedrijfslogo",
       services: "Diensten",
@@ -333,31 +408,32 @@ const messages = {
       bullet3: "Geleverd via mail of via post"
     },
     offerRequest: {
-      title: "Offerte Aanvragen",
+      title: "Offerte aanvragen",
       labels: {
         name: "Naam",
-        email: "E-mail",
-        phone: "Telefoon",
-        propertyType: "Type Woning",
+        email: "E-mailadres",
+        phone: "Telefoonnummer",
+        propertyType: "Type pand",
         location: "Locatie",
-        surface: "Oppervlakte",
-        date: "Datum",
-        notes: "Notities"
+        surface: "Oppervlakte (optioneel)",
+        date: "Gewenste datum",
+        notes: "Opmerkingen",
       },
       propertyOptions: {
-        select: "Selecteer een optie",
+        select: "Selecteer type pand",
         apartment: "Appartement",
         house: "Huis",
-        commercial: "Commercieel"
+        commercial: "Commercieel pand",
       },
-      disclaimer: "Wij behandelen uw gegevens vertrouwelijk en gebruiken ze alleen voor deze aanvraag.",
+      disclaimer: "We nemen zo spoedig mogelijk contact met je op na het ontvangen van je aanvraag.",
       buttons: {
         submit: "Verzenden",
-        submitting: "Bezig met verzenden...",
+        submitting: "Versturen...",
         cancel: "Annuleren",
         close: "Sluiten"
       },
-      confirmationMessage: "Bedankt voor uw aanvraag! Wij nemen spoedig contact met u op."
+      confirmationTitle: "Aanvraag succesvol verzonden!",
+      confirmationMessage: "Bedankt voor je aanvraag. We nemen zo snel mogelijk contact met je op."
     },
     pricing: {
       title: "Richtprijzen van een plaatsbeschrijving In- & uittrede huur",
@@ -399,9 +475,82 @@ const messages = {
       common: {
         companyName: "ISnv"
       }
-    }
-  },
-  fr: {
+    },
+    cookieBanner: {
+      message: "We gebruiken cookies om je ervaring te verbeteren. Lees ons",
+      policyLink: "cookiebeleid",
+      accept: "Accepteren",
+      decline: "Weigeren"
+    },
+    cookiePolicy: {
+      title: "Cookiebeleid",
+      lastUpdated: "Laatst bijgewerkt",
+      introduction: {
+        title: "Inleiding",
+        content: "Dit cookiebeleid legt uit hoe IMMO SEBER NV cookies en soortgelijke technologieën gebruikt wanneer u onze website bezoekt. Door onze website te gebruiken, gaat u akkoord met ons gebruik van cookies in overeenstemming met dit beleid."
+      },
+      dataCollection: {
+        title: "Gegevensverzameling",
+        content: "Wanneer u onze website gebruikt, kunnen we de volgende persoonsgegevens verzamelen:",
+        items: {
+          name: "Uw naam",
+          email: "E-mailadres",
+          message: "Berichtinhoud van contactformulieren"
+        }
+      },
+      dataUsage: {
+        title: "Hoe wij uw gegevens gebruiken",
+        content: "De gegevens die we verzamelen worden gebruikt voor de volgende doeleinden:",
+        items: {
+          contact: "Om te reageren op uw vragen en diensten te verlenen",
+          analysis: "Om websitegebruik te analyseren en onze diensten te verbeteren"
+        }
+      },
+      cookies: {
+        title: "Soorten cookies die we gebruiken",
+        content: "We gebruiken verschillende soorten cookies op onze website:",
+        items: {
+          functional: "Functionele cookies",
+          functionalDesc: "Deze zijn noodzakelijk voor de goede werking van de website en kunnen niet worden uitgeschakeld.",
+          analytical: "Analytische cookies",
+          analyticalDesc: "Deze helpen ons te begrijpen hoe bezoekers met onze website omgaan door anonieme informatie te verzamelen."
+        },
+        browserSettings: "U kunt uw cookievoorkeuren beheren via uw browserinstellingen."
+      },
+      rights: {
+        title: "Uw rechten",
+        items: {
+          access: "Recht op toegang tot uw persoonsgegevens",
+          correction: "Recht op correctie van onjuiste gegevens",
+          deletion: "Recht om verwijdering van uw gegevens te vragen",
+          objection: "Recht om bezwaar te maken tegen gegevensverwerking"
+        },
+        contact: "Om deze rechten uit te oefenen, neem contact met ons op via onderstaande gegevens."
+      },
+      dataSharing: {
+        title: "Gegevensdeling",
+        content: "We verkopen of delen uw persoonsgegevens niet met derden, tenzij dit wettelijk verplicht is of nodig is om aangevraagde diensten te verlenen."
+      },
+      retention: {
+        title: "Gegevensbewaring",
+        content: "We bewaren uw persoonsgegevens alleen zolang als nodig is om de doeleinden te vervullen waarvoor ze zijn verzameld, tenzij een langere bewaartermijn wettelijk verplicht is."
+      },
+      contact: {
+        title: "Contacteer ons",
+        content: "Als u vragen heeft over ons cookiebeleid of uw persoonsgegevens, neem dan contact met ons op via:",
+        email: "E-mail",
+        phone: "Telefoon"
+      }
+    },
+      notFound: {
+        title: "Pagina niet gevonden",
+            description: "De pagina die je zoekt bestaat niet of is verplaatst. Controleer de URL of ga terug naar de homepage.",
+            homeLink: "Naar de homepage",
+            pageTitle: "Pagina niet gevonden - 404",
+            metaDescription: "De pagina die je zoekt is niet gevonden"
+      }
+    },
+fr: {
     footer: {
       logoAlt: "Logo de l'entreprise",
       services: "Services",
@@ -533,31 +682,32 @@ const messages = {
       bullet3: "Livré par courriel ou par courrier"
     },
     offerRequest: {
-      title: "Demander un devis",
+      title: "Demande de devis",
       labels: {
         name: "Nom",
-        email: "E-mail",
-        phone: "Téléphone",
+        email: "Adresse e-mail",
+        phone: "Numéro de téléphone",
         propertyType: "Type de bien",
-        location: "Emplacement",
-        surface: "Surface",
-        date: "Date",
-        notes: "Notes",
+        location: "Localisation",
+        surface: "Surface (optionnelle)",
+        date: "Date souhaitée",
+        notes: "Remarques",
       },
       propertyOptions: {
-        select: "Sélectionnez une option",
+        select: "Sélectionnez un type de bien",
         apartment: "Appartement",
         house: "Maison",
-        commercial: "Commercial",
+        commercial: "Bien commercial",
       },
-      disclaimer: "Nous traitons vos données de manière confidentielle et les utilisons uniquement pour cette demande.",
+      disclaimer: "Nous vous contacterons dès que possible après réception de votre demande.",
       buttons: {
         submit: "Envoyer",
         submitting: "Envoi en cours...",
         cancel: "Annuler",
-        close: "Fermer",
+        close: "Fermer"
       },
-      confirmationMessage: "Merci pour votre demande ! Nous vous contacterons sous peu.",
+      confirmationTitle: "Demande envoyée avec succès !",
+      confirmationMessage: "Merci pour votre demande. Nous vous contacterons dans les plus brefs délais."
     },
     pricing: {
       title: "Prix indicatifs pour un état des lieux d'entrée et de sortie",
@@ -599,9 +749,82 @@ const messages = {
       common: {
         companyName: "ISnv"
       }
+    },
+    cookieBanner: {
+      message: "Nous utilisons des cookies pour améliorer votre expérience. Lisez notre",
+      policyLink: "politique de cookies",
+      accept: "Accepter",
+      decline: "Refuser"
+    },
+    cookiePolicy: {
+      title: "Politique relative aux cookies",
+      lastUpdated: "Dernière mise à jour",
+      introduction: {
+        title: "Introduction",
+        content: "Cette politique relative aux cookies explique comment IMMO SEBER NV utilise les cookies et technologies similaires lorsque vous visitez notre site web. En utilisant notre site web, vous consentez à notre utilisation des cookies conformément à cette politique."
+      },
+      dataCollection: {
+        title: "Collecte de données",
+        content: "Lorsque vous utilisez notre site web, nous pouvons collecter les données personnelles suivantes:",
+        items: {
+          name: "Votre nom",
+          email: "Adresse e-mail",
+          message: "Contenu des messages des formulaires de contact"
+        }
+      },
+      dataUsage: {
+        title: "Comment nous utilisons vos données",
+        content: "Les données que nous collectons sont utilisées aux fins suivantes:",
+        items: {
+          contact: "Pour répondre à vos demandes et fournir des services",
+          analysis: "Pour analyser l'utilisation du site web et améliorer nos services"
+        }
+      },
+      cookies: {
+        title: "Types de cookies que nous utilisons",
+        content: "Nous utilisons différents types de cookies sur notre site web:",
+        items: {
+          functional: "Cookies essentiels",
+          functionalDesc: "Ils sont nécessaires au bon fonctionnement du site web et ne peuvent pas être désactivés.",
+          analytical: "Cookies analytiques",
+          analyticalDesc: "Ils nous aident à comprendre comment les visiteurs interagissent avec notre site web en recueillant des informations anonymes."
+        },
+        browserSettings: "Vous pouvez gérer vos préférences en matière de cookies via les paramètres de votre navigateur."
+      },
+      rights: {
+        title: "Vos droits",
+        items: {
+          access: "Droit d'accès à vos données personnelles",
+          correction: "Droit de rectification des données inexactes",
+          deletion: "Droit de demander la suppression de vos données",
+          objection: "Droit de s'opposer au traitement des données"
+        },
+        contact: "Pour exercer ces droits, veuillez nous contacter en utilisant les coordonnées ci-dessous."
+      },
+      dataSharing: {
+        title: "Partage de données",
+        content: "Nous ne vendons ni ne partageons vos données personnelles avec des tiers, sauf si la loi l'exige ou pour fournir les services demandés."
+      },
+      retention: {
+        title: "Conservation des données",
+        content: "Nous conservons vos données personnelles uniquement aussi longtemps que nécessaire pour remplir les finalités pour lesquelles elles ont été collectées, sauf si une période de conservation plus longue est requise par la loi."
+      },
+      contact: {
+        title: "Contactez-nous",
+        content: "Si vous avez des questions sur notre politique relative aux cookies ou vos données personnelles, veuillez nous contacter à:",
+        email: "E-mail",
+        phone: "Téléphone"
+      }
+    },
+      notFound: {
+        title: "Page introuvable",
+        description: "La page que vous recherchez n'existe pas ou a été déplacée. Vérifiez l'URL ou retournez à la page d'accueil.",
+        homeLink: "Retour à la page d'accueil",
+        pageTitle: "Page introuvable - 404",
+        metaDescription: "La page que vous recherchez est introuvable"
+      }
     }
   }
-}
 
 export default createI18n({
   legacy: false,

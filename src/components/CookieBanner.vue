@@ -2,7 +2,7 @@
     <div v-if="!consentGiven" class="cookie-banner">
       <div class="cookie-content">
         <p>{{ $t('cookieBanner.message') }} 
-          <router-link to="/cookiebeleid" class="policy-link">{{ $t('cookieBanner.policyLink') }}</router-link>
+          <router-link to="/cookiesbeleid" class="policy-link">{{ $t('cookieBanner.policyLink') }}</router-link>
         </p>
         <div class="cookie-buttons">
           <button @click="acceptCookies" class="accept-btn">{{ $t('cookieBanner.accept') }}</button>
@@ -86,7 +86,7 @@
   }
   
   .accept-btn {
-    background-color: #333;
+    background-color: #687BE4;
     color: white;
     border: 1px solid #333;
   }
