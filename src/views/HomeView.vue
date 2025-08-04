@@ -28,8 +28,8 @@ import Contactcomponent from "@/components/ContactComponent.vue";
 import Onzedienstencomponent from "@/components/Onzedienstencomponent.vue";
 import Plaatsbeschrijving from "@/components/Plaatsbeschrijving.vue";
 import Plaatsbeschrijvingheader from "@/components/Plaatsbeschrijvingheader.vue";
-import NavbarComponent from '@/components/NavbarComponent.vue';
-import FooterComponent from '@/components/FooterComponent.vue';
+import Navbarcomponent from "@/components/Navbarcomponent.vue";
+import Footercomponent from "@/components/Footercomponent.vue";
 import ButtonCardGroup from "@/components/ButtonCardGroup.vue";
 
 export default {
@@ -41,8 +41,8 @@ export default {
     Onzedienstencomponent,
     Plaatsbeschrijving,
     Plaatsbeschrijvingheader,
-    NavbarComponent,
-    FooterComponent,
+    Navbarcomponent,
+    Footercomponent,
   },
 };
 </script>
