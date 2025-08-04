@@ -1,5 +1,6 @@
 <template>
   <div>
+    <NavbarComponent />
     <Headercomponent />
     <Introtekstcomponent />
     <ButtonCardGroup />
@@ -16,6 +17,7 @@
     <div id="contact">
       <Contactcomponent />
     </div>
+    <FooterComponent />
   </div>
 </template>
 
@@ -26,6 +28,8 @@ import Contactcomponent from "@/components/ContactComponent.vue";
 import Onzedienstencomponent from "@/components/Onzedienstencomponent.vue";
 import Plaatsbeschrijving from "@/components/Plaatsbeschrijving.vue";
 import Plaatsbeschrijvingheader from "@/components/Plaatsbeschrijvingheader.vue";
+import NavbarComponent from '@/components/NavbarComponent.vue';
+import FooterComponent from '@/components/FooterComponent.vue';
 import ButtonCardGroup from "@/components/ButtonCardGroup.vue";
 
 export default {
@@ -37,6 +41,8 @@ export default {
     Onzedienstencomponent,
     Plaatsbeschrijving,
     Plaatsbeschrijvingheader,
+    NavbarComponent,
+    FooterComponent,
   },
 };
 </script>

@@ -1,24 +1,18 @@
 <template>
   <div id="app">
-    <NavbarComponent />
     <main class="main-content">
       <router-view />
     </main>
-    <FooterComponent />
     <CookieBanner @cookies-accepted="handleCookiesAccepted" />
   </div>
 </template>
 
 <script>
-import NavbarComponent from './components/NavbarComponent.vue';
-import FooterComponent from './components/FooterComponent.vue';
 import CookieBanner from './components/CookieBanner.vue';
 
 export default {
   name: 'App',
   components: {
-    NavbarComponent,
-    FooterComponent,
     CookieBanner
   },
   methods: {
