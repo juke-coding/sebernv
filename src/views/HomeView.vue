@@ -29,8 +29,8 @@ import ContactComponent from "@/components/ContactComponent.vue";
 import OnzeDienstenComponent from "@/components/Onzedienstencomponent.vue";
 import Plaatsbeschrijving from "@/components/Plaatsbeschrijving.vue";
 import PlaatsbeschrijvingHeader from "@/components/Plaatsbeschrijvingheader.vue";
-import NavbarComponent from "@/components/NavbarComponent.vue";
-import FooterComponent from "@/components/FooterComponent.vue";
+import NavbarComponent from "@/components/Navbarcomponent.vue";
+import FooterComponent from "@/components/Footercomponent.vue";
 import ButtonCardGroup from "@/components/ButtonCardGroup.vue";
 
 export default {
