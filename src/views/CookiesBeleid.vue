@@ -151,7 +151,7 @@
 
   .contact-section {
     background-color: #f5f5f5;
-    padding: 35px;
+    padding: 20px;
     border-radius: 10px;
     border: 1px solid #e2e2e2;
   }
@@ -173,7 +173,6 @@
     color: #000;
   }
 
-  /* Hover effect voor lijstitems met sterke titels */
   .contact-details li:hover {
     color: #000;
     background-color: #ececec;
@@ -182,29 +181,6 @@
     transition: all 0.3s ease;
   }
 
-  /* Dark mode */
-  .dark-mode .cookie-policy {
-    background-color: #121212;
-    color: #e0e0e0;
-  }
-
-  .dark-mode h1,
-  .dark-mode h2 {
-    color: #fff;
-  }
-
-  .dark-mode .policy-section {
-    border-color: #333;
-  }
-
-  .dark-mode .contact-section {
-    background-color: #1e1e1e;
-    border-color: #333;
-  }
-
-  .dark-mode .contact-details li:hover {
-    background-color: #2a2a2a;
-  }
 
   /* Responsive */
   @media (max-width: 768px) {
