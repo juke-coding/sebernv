@@ -1,48 +1,49 @@
 <template>
   <div>
     <NavbarComponent />
-    <Headercomponent />
-    <Introtekstcomponent />
+    <HeaderComponent />
+    <IntroTekstComponent />
     <ButtonCardGroup />
     <Plaatsbeschrijving />
 
     <!-- Diensten sectie met ID -->
     <div id="diensten">
-      <Onzedienstencomponent />
+      <OnzeDienstenComponent />
     </div>
 
-    <Plaatsbeschrijvingheader />
+    <PlaatsbeschrijvingHeader />
 
     <!-- Contact sectie met ID -->
     <div id="contact">
-      <Contactcomponent />
+      <ContactComponent />
     </div>
+
     <FooterComponent />
   </div>
 </template>
 
 <script>
-import Headercomponent from "@/components/Headercomponent.vue";
-import Introtekstcomponent from "@/components/Introtekstcomponent.vue";
-import Contactcomponent from "@/components/ContactComponent.vue";
-import Onzedienstencomponent from "@/components/Onzedienstencomponent.vue";
+import HeaderComponent from "@/components/Headercomponent.vue";
+import IntroTekstComponent from "@/components/Introtekstcomponent.vue";
+import ContactComponent from "@/components/ContactComponent.vue";
+import OnzeDienstenComponent from "@/components/Onzedienstencomponent.vue";
 import Plaatsbeschrijving from "@/components/Plaatsbeschrijving.vue";
-import Plaatsbeschrijvingheader from "@/components/Plaatsbeschrijvingheader.vue";
-import Navbarcomponent from "@/components/Navbarcomponent.vue";
-import Footercomponent from "@/components/Footercomponent.vue";
+import PlaatsbeschrijvingHeader from "@/components/Plaatsbeschrijvingheader.vue";
+import NavbarComponent from "@/components/NavbarComponent.vue";
+import FooterComponent from "@/components/FooterComponent.vue";
 import ButtonCardGroup from "@/components/ButtonCardGroup.vue";
 
 export default {
   components: {
-    Headercomponent,
-    Introtekstcomponent,
-    ButtonCardGroup,
-    Contactcomponent,
-    Onzedienstencomponent,
+    HeaderComponent,
+    IntroTekstComponent,
+    ContactComponent,
+    OnzeDienstenComponent,
     Plaatsbeschrijving,
-    Plaatsbeschrijvingheader,
-    Navbarcomponent,
-    Footercomponent,
+    PlaatsbeschrijvingHeader,
+    NavbarComponent,
+    FooterComponent,
+    ButtonCardGroup,
   },
 };
 </script>
