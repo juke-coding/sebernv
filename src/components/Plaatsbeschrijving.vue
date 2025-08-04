@@ -1,191 +1,112 @@
 <template>
-  <div class="plaatsbeschrijving">
-    <div class="header" @click="toggleContent">
-      <h2>
-        {{ $t('placeDescription.titleBeforeLink') }}
-        <a href="#">{{ $t('placeDescription.linkText') }}</a>
-      </h2>
-      <span :class="{ open: isOpen }">&#9662;</span>
+  <section class="plaatsbeschrijving-detail">
+    <h2>{{ $t("detailedPlaceDescription.title") }}</h2>
+    <p class="intro">{{ $t("detailedPlaceDescription.intro") }}</p>
+
+    <div class="paragraphs-container">
+      <p v-for="(paragraph, index) in $tm('detailedPlaceDescription.paragraphs')"
+         :key="index"
+         class="description-paragraph">
+        {{ paragraph }}
+      </p>
     </div>
-    <div v-if="isOpen" class="content">
-      <p>{{ $t('placeDescription.paragraph1') }}</p>
-      <p>{{ $t('placeDescription.paragraph2') }}</p>
-      <p>{{ $t('placeDescription.paragraph3') }}</p>
-      <p>{{ $t('placeDescription.paragraph4') }}</p>
-      <p>{{ $t('placeDescription.paragraph5') }}</p>
-      <p>{{ $t('placeDescription.paragraph6') }}</p>
-      <p>{{ $t('placeDescription.paragraph7') }}</p>
-    </div>
-  </div>
+
+      <p class="bold">
+      {{ $t("detailedPlaceDescription.stepsIntro") }}
+      <span class="link">{{ $t("detailedPlaceDescription.linkText") }}</span>
+      {{ $t("detailedPlaceDescription.stepsOutro") }}
+    </p>
+
+    <ul class="steps">
+      <li>{{ $t("detailedPlaceDescription.step1") }}</li>
+      <li>{{ $t("detailedPlaceDescription.step2") }}</li>
+    </ul>
+
+    <p class="bold">
+      {{ $t("detailedPlaceDescription.fastIntro") }}
+      <span class="link">{{ $t("detailedPlaceDescription.fastLink") }}</span>
+      {{ $t("detailedPlaceDescription.fastOutro") }}
+    </p>
+
+    <ul class="checklist">
+      <li>{{ $t("detailedPlaceDescription.bullet1") }}</li>
+      <li>{{ $t("detailedPlaceDescription.bullet2") }}</li>
+      <li>{{ $t("detailedPlaceDescription.bullet3") }}</li>
+    </ul>
+  </section>
 </template>
 
 <script>
 export default {
-  data() {
-    return {
-      isOpen: false,
-    };
-  },
-  methods: {
-    toggleContent() {
-      this.isOpen = !this.isOpen;
-    },
-  },
+  name: "PlaatsbeschrijvingDetail",
 };
+
 </script>
 
-<style lang="scss" scoped>
-.plaatsbeschrijving {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: #F2F2F2;
-  padding: 20px 0;
-  margin-top: 50px;
-
-  .header {
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    cursor: pointer;
-    width: 100%;
-    max-width: 1250px;
-
-    h2 {
-      font-size: 24px;
-      font-weight: normal;
-      color: #444444;
-      text-align: center;
-      margin: 0 10px;
-    }
-
-    a {
-      color: #363636;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    span {
-      transition: transform 0.3s ease;
-      margin-left: 10px;
-      font-size: 24px;
-      display: inline-block;
-
-      &.open {
-        transform: rotate(180deg);
-      }
-    }
-  }
-
-  .content {
-    width: 100%;
-    max-width: 1250px;
-    padding: 0 20px;
-    font-size: 18px;
-    line-height: 1.6;
-
-    p {
-      text-align: left;
-      font-size: 22px;
-      color: #444444;
-      margin: 15px 0;
-    }
-  }
+<style scoped>
+.plaatsbeschrijving-detail {
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+  color: #333;
 }
 
-/* Responsieve aanpassingen */
-@media (max-width: 1200px) {
-  .plaatsbeschrijving {
-    .header h2 {
-      font-size: 22px;
-    }
-    
-    .content p {
-      font-size: 20px;
-    }
-  }
+h2 {
+  font-size: 1.8rem;
+  color: #687BE4;
+  margin-bottom: 1rem;
 }
 
-@media (max-width: 992px) {
-  .plaatsbeschrijving {
-    margin-top: 40px;
-    
-    .header h2 {
-      font-size: 20px;
-    }
-    
-    .content {
-      padding: 0 30px;
-      
-      p {
-        font-size: 18px;
-      }
-    }
-  }
+.intro {
+  font-size: 1.3rem;
+  margin-bottom: 2rem;
+  font-weight: 600;
 }
 
-@media (max-width: 768px) {
-  .plaatsbeschrijving {
-    margin-top: 30px;
-    padding: 15px 0;
-    
-    .header {
-      padding: 15px;
-      
-      h2 {
-        font-size: 18px;
-        margin: 0 8px;
-      }
-      
-      span {
-        font-size: 20px;
-        margin-left: 8px;
-      }
-    }
-    
-    .content {
-      padding: 0 20px;
-      
-      p {
-        font-size: 16px;
-        line-height: 1.7;
-        margin: 12px 0;
-      }
-    }
-  }
+
+.bold {
+  font-weight: 600;
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
 }
 
-@media (max-width: 576px) {
-  .plaatsbeschrijving {
-    margin-top: 25px;
-    padding: 10px 0;
-    
-    .header {
-      flex-direction: column;
-      padding: 15px 10px;
-      
-      h2 {
-        font-size: 16px;
-        margin-bottom: 8px;
-      }
-      
-      span {
-        font-size: 18px;
-        margin-left: 0;
-      }
-    }
-    
-    .content {
-      padding: 0 15px;
-      
-      p {
-        font-size: 15px;
-        line-height: 1.8;
-      }
-    }
-  }
+.link {
+  color: #687BE4;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.steps,
+.checklist {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 1.15rem;
+}
+
+.steps li,
+.checklist li {
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+.paragraphs-container {
+  margin: 30px 0;
+  font-size: 1.25rem;
+}
+
+.description-paragraph {
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.plaatsbeschrijving-detail > :first-child {
+  margin-top: 5px;
+}
+
+.plaatsbeschrijving-detail > :last-child {
+  margin-bottom: 5px;
 }
 </style>

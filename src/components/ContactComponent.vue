@@ -5,10 +5,12 @@
       <p>{{ $t('contact.subtitle') }}</p>
       
       <div class="contact-details">
-        <p><strong>{{ $t('contact.addressLabel') }}:</strong></p>
-        <p>{{ $t('contact.country') }}</p>
+        <p>{{ $t('contact.addressLabel') }}</p>
         <p>{{ $t('contact.street') }}</p>
         <p>{{ $t('contact.city') }}</p>
+        <p>{{ $t('contact.country') }}</p>
+      </div>
+        <div class="contact-details1">
         <p>{{ $t('contact.email') }}</p>
         <p>{{ $t('contact.phone') }}</p>
       </div>
@@ -100,18 +102,29 @@ export default {
   },
   methods: {
     sendEmail() {
+      const templateParams = {
+        name: this.formData.name,
+        lastname: this.formData.lastname,
+        email: this.formData.email,
+        phone: this.formData.phone,
+        address: this.formData.address,
+        subject: this.formData.subject,
+        message: this.formData.message
+      };
+
       emailjs.send(
-        'service_1ov58i9',
-        'template_hq4agg3',
-        this.formData,
-        'YLpOmEI-1i1S7_iBr'
+          'service_l2ljj4f',     // <-- Vul hier je service ID in
+          'template_v6k6vx4',    // <-- Vul hier je template ID in
+          templateParams,
+          'RHYx2vJiXKjoxS_81'         // <-- Vul hier je public key in
       )
-      .then((response) => {
-        alert(this.$t('contactForm.successMessage'));
-        this.resetForm();
-      }, (error) => {
-        alert(this.$t('contactForm.errorMessage'));
-      });
+          .then((response) => {
+            alert(this.$t('contactForm.successMessage'));  // Succesmelding
+            this.resetForm();
+          }, (error) => {
+            alert(this.$t('contactForm.errorMessage'));    // Foutmelding
+            console.error('EmailJS error:', error);
+          });
     },
     resetForm() {
       this.formData = {
@@ -127,6 +140,7 @@ export default {
   }
 };
 </script>
+
   
   <style scoped>
   .contact-container {
@@ -141,6 +155,7 @@ export default {
   .contact-info {
     flex: 1;
     min-width: 300px;
+    font-size: 1.15rem;
   }
   
   .contact-form {
@@ -155,8 +170,15 @@ export default {
   }
   
   .contact-details {
+    margin-top: 3rem;
+    line-height: 1;
+    font-size: 1.1rem;
+  }
+
+  .contact-details1 {
     margin-top: 2rem;
-    line-height: 1.6;
+    line-height: 2.5;
+    font-size: 1.1rem;
   }
   
   .form-row {
@@ -175,12 +197,11 @@ export default {
   label {
     display: block;
     margin-bottom: 0.5rem;
-    font-weight: 500;
     font-weight: bold;
   }
   
   .required {
-    color: #4d4d4d;
+    color: #687BE4;
     font-size: 0.9em;
   }
   
@@ -202,7 +223,7 @@ export default {
     height: 100px;
     resize: none;
   }
-  
+
   .input-line {
     position: absolute;
     bottom: 0;
@@ -212,15 +233,8 @@ export default {
     background-color: #4d4d4d;
   }
   
-  .form-separator {
-    width: 100%;
-    height: 1px;
-    background-color: #4d4d4d;
-    margin: 2rem 0 1.5rem;
-  }
-  
   .submit-btn {
-    background-color: #4d4d4d;
+    background-color: #687BE4;
     color: white;
     padding: 0.75rem 1.5rem;
     border: none;
@@ -232,7 +246,7 @@ export default {
   }
   
   .submit-btn:hover {
-    background-color: #6a6a6a;
+    background-color: #3f51b5;
   }
   
   @media (max-width: 768px) {

@@ -13,7 +13,7 @@
 }
 
 p {
-  color: #444;
+  color: #525252;
   width: 1100px;
   max-width: 90%;
   font-size: 20px;

@@ -1,32 +1,44 @@
 <template>
-  <nav class="navbar" :class="{ 'hidden': !showNavbar, 'scrolled': isScrolled }">
+  <nav class="navbar">
     <!-- Logo aan de linkerkant -->
     <div class="navbar-logo">
-      <img src="../assets/logo.png" :alt="$t('navbar.logoAlt')" /> 
+      <a @click.prevent="scrollToSection('top')">
+        <img src="../assets/logo.png" :alt="$t('navbar.logoAlt')" />
+      </a>
     </div>
 
     <!-- Hamburger menu voor mobiel -->
     <button class="hamburger" @click="toggleMenu">
-      ☰
+      <span :class="{ open: menuActive }" class="hamburger-icon"></span>
     </button>
 
-    <!-- Links en button aan de rechterkant -->
+    <!-- Links en taalwisselaar -->
     <div class="navbar-links" :class="{ 'active': menuActive }">
-      <a href="/">{{ $t('navbar.services') }}</a>
+      <a @click.prevent="scrollToSection('diensten')">{{ $t('navbar.services') }}</a>
       <router-link to="/tarieven">{{ $t('navbar.pricing') }}</router-link>
-      <a href="#">{{ $t('navbar.contact') }}</a>
-      
-      <!-- Taalwisselknop -->
-      <button class="language-switcher" @click="switchLanguage" :title="$t('navbar.changeLanguage')">
-        <span class="language-icon">{{ $i18n.locale === 'nl' ? 'NL' : 'EN' }}</span>
-      </button>
-      
-      <button class="navbar-button" @click="handleKeuringAanvraag">
-        {{ $t('navbar.inspectionRequest') }}
-      </button>
+      <a @click.prevent="scrollToSection('contact')">{{ $t('navbar.contact') }}</a>
+
+      <!-- Aangepaste taalwisselaar -->
+      <div class="custom-language-switcher">
+        <button class="selected-language" @click="toggleLanguageDropdown">
+          <img :src="`/flags/${currentFlag}`" :alt="currentLabel" class="flag-icon" />
+          {{ currentLabel }}
+          <span class="dropdown-arrow">▼</span>
+        </button>
+        <div v-if="showLanguageDropdown" class="language-dropdown">
+          <div
+              v-for="locale in availableLocales"
+              :key="locale.code"
+              @click="selectLanguage(locale)"
+              class="language-option"
+          >
+            <img :src="`/flags/${locale.flag}`" :alt="locale.label" class="flag-icon" />
+            {{ locale.label }}
+          </div>
+        </div>
+      </div>
     </div>
   </nav>
-  <div class="navbar-placeholder"></div>
 </template>
 
 <script>
@@ -35,190 +47,220 @@ export default {
   data() {
     return {
       menuActive: false,
-      showNavbar: true,
-      lastScrollPosition: 0,
-      isScrolled: false
+      showLanguageDropdown: false,
+      currentLocale: this.$i18n.locale,
+      currentFlag: "netherlands.png",
+      currentLabel: "NL",
+      availableLocales: [
+        { code: "nl", label: "NL", flag: "netherlands.png" },
+        { code: "en", label: "EN", flag: "united-kingdom.png" },
+        { code: "fr", label: "FR", flag: "france.png" },
+      ],
     };
   },
-  mounted() {
-    window.addEventListener('scroll', this.onScroll);
-    const savedLocale = localStorage.getItem('userLocale');
-    if (savedLocale) {
-      this.$i18n.locale = savedLocale;
-    }
-  },
-  beforeDestroy() {
-    window.removeEventListener('scroll', this.onScroll);
-  },
   methods: {
-    handleKeuringAanvraag() {
-      alert(this.$t('navbar.inspectionRequestAlert')); 
-    },
     toggleMenu() {
       this.menuActive = !this.menuActive;
     },
-    switchLanguage() {
-      const newLocale = this.$i18n.locale === 'nl' ? 'en' : 'nl';
-      this.$i18n.locale = newLocale;
-      localStorage.setItem('userLocale', newLocale);
+    toggleLanguageDropdown() {
+      this.showLanguageDropdown = !this.showLanguageDropdown;
     },
-    onScroll() {
-      const currentScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
-      
-      // Bepaal of we naar beneden of boven scrollen
-      if (currentScrollPosition < 0) {
+    selectLanguage(locale) {
+      this.changeLanguage(locale.code);
+      this.currentFlag = locale.flag;
+      this.currentLabel = locale.label;
+      this.showLanguageDropdown = false;
+    },
+    changeLanguage(localeCode) {
+      this.$i18n.locale = localeCode;
+      this.currentLocale = localeCode;
+      localStorage.setItem("userLocale", localeCode);
+    },
+    updateCurrentLanguage() {
+      const currentLocaleObj = this.availableLocales.find(
+          (loc) => loc.code === this.currentLocale
+      );
+      if (currentLocaleObj) {
+        this.currentFlag = currentLocaleObj.flag;
+        this.currentLabel = currentLocaleObj.label;
+      }
+    },
+    scrollToSection(sectionId) {
+      this.menuActive = false;
+      if (this.$route.path !== "/") {
+        this.$router.push("/").then(() => {
+          setTimeout(() => {
+            this.smoothScroll(sectionId);
+          }, 300);
+        });
+      } else {
+        this.smoothScroll(sectionId);
+      }
+    },
+    smoothScroll(sectionId) {
+      if (sectionId === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
-      
-      // Voeg een schaduw toe als we gescrolled hebben
-      this.isScrolled = currentScrollPosition > 10;
-      
-      // Verberg of toon navbar gebaseerd op scroll richting
-      if (Math.abs(currentScrollPosition - this.lastScrollPosition) < 60) {
-        return;
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
       }
-      
-      this.showNavbar = currentScrollPosition < this.lastScrollPosition;
-      this.lastScrollPosition = currentScrollPosition;
+    },
+  },
+  mounted() {
+    const savedLocale = localStorage.getItem("userLocale");
+    if (savedLocale) {
+      this.$i18n.locale = savedLocale;
+      this.currentLocale = savedLocale;
     }
-  }
+    this.updateCurrentLanguage();
+  },
 };
 </script>
 
 <style scoped>
+/* Aangepaste taalwisselaar */
+.custom-language-switcher {
+  position: relative;
+  margin-left: 15px;
+}
+.selected-language {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.selected-language:hover {
+  background-color: #f5f5f5;
+}
+.dropdown-arrow {
+  margin-left: 8px;
+  font-size: 10px;
+}
+.language-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 5px 0;
+  z-index: 100;
+  min-width: 100px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.language-option {
+  display: flex;
+  align-items: center;
+  padding: 5px 15px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.language-option:hover {
+  background-color: #f5f5f5;
+}
+.flag-icon {
+  width: 20px;
+  height: 15px;
+  margin-right: 8px;
+}
+
+/* Navbar algemene styling */
 .navbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   background-color: white;
   padding: 10px 5%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
   font-weight: bold;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
   flex-wrap: wrap;
-  height: 80px;
-  box-sizing: border-box;
 }
-
-.navbar.scrolled {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+.navbar-logo a {
+  display: flex;
+  align-items: center;
 }
-
-.navbar.hidden {
-  transform: translateY(-100%);
-}
-
-.navbar-placeholder {
-  height: 80px;
-  display: none;
-}
-
 .navbar-logo img {
-  height: 60px;
+  height: 80px;
   width: auto;
   max-width: 100%;
   transition: height 0.3s ease;
 }
-
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: 15px;
+  gap: 30px;
 }
-
-.navbar-links a {
+.navbar-links a,
+.navbar-links router-link {
   text-decoration: none;
   color: rgb(79, 79, 79);
   font-size: 18px;
   transition: color 0.3s ease;
 }
-
-.navbar-links a:hover {
-  color: #000;
+.navbar-links a:hover,
+.navbar-links router-link:hover {
+  color: #687be4;
 }
 
-.language-switcher {
-  color: black;
-  padding: 8px 16px;
-  border: solid black 1px;
-  cursor: pointer;
-  font-size: 16px;
-  background-color: white;
-  transition: all 0.3s ease;
-  border-radius: 4px;
-  min-width: 50px;
-  text-align: center;
-  margin-right: 10px;
-}
-
-.language-switcher:hover {
-  background-color: #f0f0f0;
-}
-
-.navbar-button {
-  color: white;
-  padding: 8px 20px;
-  border: solid black 1px;
-  cursor: pointer;
-  font-size: 16px;
-  background-color: black;
-  transition: all 0.3s ease;
-  border-radius: 4px;
-}
-
-.navbar-button:hover {
-  background-color: #333;
-}
-
+/* Hamburger knop */
 .hamburger {
   display: none;
   background: none;
   border: none;
-  font-size: 24px;
   cursor: pointer;
-  padding: 10px;
   z-index: 1001;
 }
 
-/* Responsieve aanpassingen */
-@media (max-width: 992px) {
-  .navbar {
-    padding: 10px 3%;
-    height: 70px;
-  }
-  
-  .navbar-placeholder {
-    height: 70px;
-  }
-  
-  .navbar-logo img {
-    height: 50px;
-  }
-  
-  .navbar-links {
-    gap: 10px;
-  }
-  
-  .navbar-links a {
-    font-size: 16px;
-  }
-  
-  .language-switcher,
-  .navbar-button {
-    font-size: 15px;
-    padding: 6px 12px;
-  }
+/* Hamburger icoon */
+.hamburger-icon {
+  position: relative;
+  width: 24px;
+  height: 2px;
+  background-color: #333;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+.hamburger-icon::before,
+.hamburger-icon::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background-color: #333;
+  transition: all 0.3s ease;
+}
+.hamburger-icon::before {
+  top: -8px;
+}
+.hamburger-icon::after {
+  top: 8px;
+}
+.hamburger-icon.open {
+  background-color: transparent;
+}
+.hamburger-icon.open::before {
+  transform: rotate(45deg);
+  top: 0;
+}
+.hamburger-icon.open::after {
+  transform: rotate(-45deg);
+  top: 0;
 }
 
+/* Responsief gedrag */
 @media (max-width: 768px) {
   .hamburger {
     display: block;
   }
-  
+
   .navbar-links {
     position: fixed;
     top: 0;
@@ -234,13 +276,13 @@ export default {
     transition: right 0.3s ease;
     z-index: 1000;
     justify-content: flex-start;
-    gap: 15px;
+    gap: 20px;
   }
-  
+
   .navbar-links.active {
     right: 0;
   }
-  
+
   .navbar-links a {
     margin: 0;
     font-size: 18px;
@@ -248,63 +290,56 @@ export default {
     padding: 10px 0;
     border-bottom: 1px solid #f0f0f0;
   }
-  
-  .language-switcher {
-    order: 1;
-    margin: 15px 0 0 0;
-    width: 100%;
-    text-align: center;
-  }
-  
-  .navbar-button {
-    order: 2;
-    margin: 10px 0 0 0;
+
+  .custom-language-switcher {
+    margin-top: 10px;
     width: 100%;
   }
 
+  .language-dropdown {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* Kleine schermen (iPhone SE en lager) */
+@media (max-width: 375px) {
   .navbar {
-    height: 60px;
-  }
-
-  .navbar-placeholder {
-    height: 60px;
+    padding: 8px 10px;
   }
 
   .navbar-logo img {
     height: 45px;
   }
-}
-
-@media (max-width: 480px) {
-  .navbar {
-    padding: 10px 15px;
-    height: 50px;
-  }
-
-  .navbar-placeholder {
-    height: 50px;
-  }
-
-  .navbar-logo img {
-    height: 40px;
-  }
 
   .navbar-links {
-    width: 85%;
+    width: 100%;
+    padding: 70px 20px 20px;
+    gap: 16px;
+  }
+
+  .navbar-links a {
+    font-size: 16px;
+  }
+
+  .selected-language {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+
+  .flag-icon {
+    width: 18px;
+    height: 14px;
+    margin-right: 6px;
+  }
+
+  .dropdown-arrow {
+    font-size: 8px;
+  }
+
+  .language-dropdown {
+    min-width: 90px;
   }
 }
 
-.navbar-links a:focus,
-.navbar-button:focus,
-.hamburger:focus,
-.language-switcher:focus {
-  outline: 2px solid #0056b3;
-  outline-offset: 2px;
-}
-
-@media (min-width: 769px) {
-  .navbar-placeholder {
-    display: block;
-  }
-}
 </style>

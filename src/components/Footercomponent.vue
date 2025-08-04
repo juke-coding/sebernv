@@ -6,23 +6,16 @@
         <img src="../assets/logo.png" :alt="$t('footer.logoAlt')" class="logo-img" />
       </div>
       <nav class="footer-nav">
-        <a href="#" class="nav-link">{{ $t('footer.services') }}</a>
-        <a href="#" class="nav-link">{{ $t('footer.pricing') }}</a>
-        <a href="#" class="nav-link">{{ $t('footer.contact') }}</a>
-        <router-link to="/coockiesbeleid" class="nav-link">{{ $t('footer.cookiePolicy') }}</router-link>
+        <a @click.prevent="scrollToSection('diensten')" class="nav-link">{{ $t('footer.services') }}</a>
+        <router-link to="/tarieven" class="nav-link">{{ $t('footer.pricing') }}</router-link>
+        <a @click.prevent="scrollToSection('contact')" class="nav-link">{{ $t('footer.contact') }}</a>
       </nav>
       <div class="footer-social">
-        <a href="#" class="social-icon" :aria-label="$t('footer.social.facebook')">
-          <font-awesome-icon :icon="['fab', 'facebook']" />
-        </a>
-        <a href="#" class="social-icon" :aria-label="$t('footer.social.instagram')">
-          <font-awesome-icon :icon="['fab', 'instagram']" />
-        </a>
-        <a href="#" class="social-icon" :aria-label="$t('footer.social.twitter')">
-          <font-awesome-icon :icon="['fab', 'twitter']" />
-        </a>
         <a href="#" class="social-icon" :aria-label="$t('footer.social.linkedin')">
           <font-awesome-icon :icon="['fab', 'linkedin']" />
+        </a>
+        <a href="#" class="social-icon" :aria-label="$t('footer.social.facebook')">
+          <font-awesome-icon :icon="['fab', 'facebook']" />
         </a>
       </div>
     </div>
@@ -34,7 +27,9 @@
 
     <!-- Derde rij: Built by Juke met een hartje -->
     <div class="footer-row third-row">
-      <p class="built-by">{{ $t('footer.builtBy', { company: 'Juke' }) }} <font-awesome-icon :icon="['fas', 'heart']" class="heart" /></p>
+      <p class="built-by">{{ $t('footer.builtBy', { company: 'Juke' }) }}
+        <font-awesome-icon :icon="['fas', 'heart']" class="heart" />
+      </p>
     </div>
   </footer>
 </template>
@@ -56,6 +51,29 @@ export default {
     return {
       currentYear: new Date().getFullYear(),
     };
+  },
+  methods: {
+    scrollToSection(sectionId) {
+      if (this.$route.path !== "/") {
+        this.$router.push("/").then(() => {
+          setTimeout(() => {
+            this.smoothScroll(sectionId);
+          }, 300);
+        });
+      } else {
+        this.smoothScroll(sectionId);
+      }
+    },
+    smoothScroll(sectionId) {
+      if (sectionId === "top") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    },
   },
 };
 </script>
@@ -99,15 +117,13 @@ export default {
   padding-right: 45px;
 }
 
-.footer-nav a {
+.footer-nav a,
+.footer-nav router-link {
   text-decoration: none;
   color: #333;
-  font-size: 16px;
+  font-size: 1.2rem;
   white-space: nowrap;
-}
-
-.footer-nav a:hover {
-  text-decoration: underline;
+  cursor: pointer;
 }
 
 .footer-social {
@@ -118,7 +134,7 @@ export default {
 }
 
 .social-icon {
-  color: #333;
+  color: #687BE4;
   font-size: 24px;
 }
 
@@ -137,7 +153,7 @@ export default {
 }
 
 .third-row .heart {
-  color: #4d4d4d; 
+  color: #687BE4;
 }
 
 /* Responsieve aanpassingen */
@@ -146,18 +162,18 @@ export default {
     flex-direction: column;
     gap: 20px;
   }
-  
-  .footer-logo, 
-  .footer-nav, 
+
+  .footer-logo,
+  .footer-nav,
   .footer-social {
     width: 100%;
     justify-content: center;
   }
-  
+
   .footer-nav {
     order: 2;
   }
-  
+
   .footer-social {
     order: 3;
   }
@@ -167,25 +183,24 @@ export default {
   .footer {
     padding: 30px 15px;
   }
-  
+
   .footer-nav {
     flex-direction: column;
     gap: 10px;
-    padding-right: 0;
   }
-  
+
   .footer-nav a {
     font-size: 14px;
   }
-  
+
   .footer-logo img {
     height: 50px;
   }
-  
+
   .social-icon {
     font-size: 20px;
   }
-  
+
   .second-row p,
   .third-row p {
     font-size: 12px;

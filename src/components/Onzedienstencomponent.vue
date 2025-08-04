@@ -50,16 +50,20 @@ export default {
 }
 
 .services-title {
-  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-size: clamp(2rem, 2.4vw, 5rem); /* Groter gemaakt */
   margin-bottom: 1rem;
-  color: #333;
+  color: #687BE4;
+  font-weight: 700; /* Dikker */
 }
 
 .services-description {
-  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
-  color: #666;
-  margin-bottom: 2rem;
-  line-height: 1.5;
+  font-size: clamp(1.1rem, 1.5vw, 2rem); /* Groter gemaakt */
+  color: #555;
+  margin-bottom: 3rem;
+  line-height: 1.6;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .services-grid {
@@ -77,23 +81,29 @@ export default {
 .image-container {
   position: relative;
   height: 100%;
-  aspect-ratio: 3/4; 
+  aspect-ratio: 2.6/4;
+  overflow: hidden; /* Zorgt dat ingezoomde afbeelding niet uit container steekt */
 }
 
 .service-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-
   display: block;
+  transition: transform 0.4s ease; /* Zachte overgang bij hover */
 }
+
+.image-container:hover .service-image {
+  transform: scale(1.05); /* Inzoomen bij hover */
+}
+
 
 .caption-overlay {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgb(104, 123, 228, 75%);
   color: white;
   padding: clamp(8px, 2vw, 12px);
   font-size: clamp(0.9rem, 2.5vw, 1.1rem);
