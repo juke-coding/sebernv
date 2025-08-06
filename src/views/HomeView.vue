@@ -5,15 +5,11 @@
     <IntroTekstComponent />
     <ButtonCardGroup />
     <Plaatsbeschrijving />
-
-    <!-- Diensten sectie met ID -->
     <div id="diensten">
       <OnzeDienstenComponent />
     </div>
 
     <PlaatsbeschrijvingHeader />
-
-    <!-- Contact sectie met ID -->
     <div id="contact">
       <ContactComponent />
     </div>

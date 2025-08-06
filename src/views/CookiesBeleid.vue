@@ -1,4 +1,5 @@
 <template>
+  <NavbarComponent />
     <div class="cookie-policy">
       <div class="container">
         <h1>{{ $t('cookiePolicy.title') }}</h1>
@@ -69,11 +70,16 @@
         </section>
       </div>
     </div>
+  <FooterComponent />
   </template>
   
   <script>
+  import FooterComponent from "@/components/Footercomponent.vue";
+  import NavbarComponent from "@/components/Navbarcomponent.vue";
+
   export default {
     name: 'CookiePolicy',
+    components: {NavbarComponent, FooterComponent},
     computed: {
       currentDate() {
         return new Date().toLocaleDateString('nl-NL', {

@@ -1,4 +1,5 @@
 <template>
+  <NavbarComponent />
   <div class="not-found">
     <div class="container">
       <h1>404</h1>
@@ -7,11 +8,16 @@
       <router-link to="/" class="home-link">Home</router-link>
     </div>
   </div>
+  <FooterComponent />
 </template>
 
 <script>
+import NavbarComponent from "@/components/Navbarcomponent.vue";
+import FooterComponent from "@/components/Footercomponent.vue";
+
 export default {
   name: 'NotFoundView',
+  components: {FooterComponent, NavbarComponent},
   metaInfo() {
     return {
       title: this.$t('notFound.pageTitle'),
