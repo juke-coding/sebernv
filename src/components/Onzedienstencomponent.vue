@@ -2,11 +2,11 @@
   <div class="services-container">
     <h2 class="services-title">{{ $t('services.title') }}</h2>
     <p class="services-description">{{ $t('services.description') }}</p>
-    
+
     <div class="services-grid">
       <div class="service-item" v-for="(service, index) in services" :key="index">
         <div class="image-container">
-          <img :src="service.image" :alt="$t(service.altKey)" class="service-image">
+          <img :src="service.image" :alt="$t(service.altKey)" class="service-image" />
           <div class="caption-overlay">{{ $t(service.titleKey) }}</div>
         </div>
       </div>
@@ -21,24 +21,24 @@ export default {
     return {
       services: [
         {
-          image: 'src/assets/hand-holding-key-outdoors.jpg',
+          image: new URL('@/assets/hand-holding-key-outdoors.jpg', import.meta.url).href,
           titleKey: 'services.items.rental.title',
           altKey: 'services.items.rental.alt'
         },
         {
-          image: 'src/assets/elegant-building-supervisor-talking-builders-outside.jpg',
+          image: new URL('@/assets/elegant-building-supervisor-talking-builders-outside.jpg', import.meta.url).href,
           titleKey: 'services.items.construction.title',
           altKey: 'services.items.construction.alt'
         },
         {
-          image: 'src/assets/table-with-blueprints-hands-holding-pencils.jpg',
+          image: new URL('@/assets/table-with-blueprints-hands-holding-pencils.jpg', import.meta.url).href,
           titleKey: 'services.items.marketing.title',
           altKey: 'services.items.marketing.alt'
         }
       ]
-    }
+    };
   }
-}
+};
 </script>
 
 <style scoped>
@@ -50,14 +50,14 @@ export default {
 }
 
 .services-title {
-  font-size: clamp(2rem, 2.4vw, 5rem); /* Groter gemaakt */
+  font-size: clamp(2rem, 2.4vw, 5rem);
   margin-bottom: 1rem;
-  color: #687BE4;
-  font-weight: 700; /* Dikker */
+  color: #687be4;
+  font-weight: 700;
 }
 
 .services-description {
-  font-size: clamp(1.1rem, 1.5vw, 2rem); /* Groter gemaakt */
+  font-size: clamp(1.1rem, 1.5vw, 2rem);
   color: #555;
   margin-bottom: 3rem;
   line-height: 1.6;
@@ -75,14 +75,14 @@ export default {
 .service-item {
   flex: 1;
   position: relative;
-  min-width: 0; 
+  min-width: 0;
 }
 
 .image-container {
   position: relative;
   height: 100%;
   aspect-ratio: 2.6/4;
-  overflow: hidden; /* Zorgt dat ingezoomde afbeelding niet uit container steekt */
+  overflow: hidden;
 }
 
 .service-image {
@@ -90,20 +90,19 @@ export default {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease; /* Zachte overgang bij hover */
+  transition: transform 0.4s ease;
 }
 
 .image-container:hover .service-image {
-  transform: scale(1.05); /* Inzoomen bij hover */
+  transform: scale(1.05);
 }
-
 
 .caption-overlay {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgb(104, 123, 228, 75%);
+  background: rgba(104, 123, 228, 0.75);
   color: white;
   padding: clamp(8px, 2vw, 12px);
   font-size: clamp(0.9rem, 2.5vw, 1.1rem);
@@ -114,7 +113,7 @@ export default {
   .services-grid {
     gap: 1rem;
   }
-  
+
   .caption-overlay {
     font-size: 0.95rem;
   }
@@ -125,13 +124,13 @@ export default {
     flex-direction: column;
     gap: 1.5rem;
   }
-  
+
   .service-item {
     margin-bottom: 0;
   }
-  
+
   .image-container {
-    aspect-ratio: 16/9; /* Landscape verhouding op mobiel */
+    aspect-ratio: 16/9;
   }
 }
 
@@ -139,11 +138,11 @@ export default {
   .services-container {
     padding: 1.5rem 0.5rem;
   }
-  
+
   .services-description {
     padding: 0 0.5rem;
   }
-  
+
   .caption-overlay {
     font-size: 0.85rem;
     padding: 8px;
