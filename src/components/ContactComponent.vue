@@ -112,17 +112,18 @@ export default {
         message: this.formData.message
       };
 
+      // Gebruik environment variabelen met fallback voor lokale ontwikkeling
       emailjs.send(
-          'service_l2ljj4f',     // <-- Vul hier je service ID in
-          'template_v6k6vx4',    // <-- Vul hier je template ID in
+          process.env.VUE_APP_EMAILJS_SERVICE_ID || 'service_l2ljj4f',
+          process.env.VUE_APP_EMAILJS_TEMPLATE_ID || 'template_v6k6vx4',
           templateParams,
-          'RHYx2vJiXKjoxS_81'         // <-- Vul hier je public key in
+          process.env.VUE_APP_EMAILJS_PUBLIC_KEY || 'RHYx2vJiXKjoxS_81'
       )
           .then((response) => {
-            alert(this.$t('contactForm.successMessage'));  // Succesmelding
+            alert(this.$t('contactForm.successMessage'));
             this.resetForm();
           }, (error) => {
-            alert(this.$t('contactForm.errorMessage'));    // Foutmelding
+            alert(this.$t('contactForm.errorMessage'));
             console.error('EmailJS error:', error);
           });
     },
@@ -137,6 +138,13 @@ export default {
         message: ''
       };
     }
+  },
+  mounted() {
+    console.log('Environment variables:', {
+      serviceId: process.env.VUE_APP_EMAILJS_SERVICE_ID,
+      templateId: process.env.VUE_APP_EMAILJS_TEMPLATE_ID,
+      publicKey: process.env.VUE_APP_EMAILJS_PUBLIC_KEY
+    });
   }
 };
 </script>
