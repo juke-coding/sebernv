@@ -3,6 +3,7 @@ import HomeView from '@/views/HomeView.vue'
 import TarievenView from '@/views/TarievenView.vue'
 import CookiesBeleid from '@/views/CookiesBeleid.vue'
 import NotFound from '@/views/NotFound.vue'
+import ContactComponent from "@/components/ContactComponent.vue";
 
 const routes = [
   {
@@ -40,6 +41,15 @@ const routes = [
       title: 'Pagina niet gevonden - Seber NV',
       analytics: false // 404-pagina's niet tracken
     }
+  },
+  {
+    path: '/contact',
+    name: 'Contact',
+    component: ContactComponent,
+    meta: {
+      title: 'Contactformulier - Seber NV',
+      analytics: true
+    },
   }
 ]
 
