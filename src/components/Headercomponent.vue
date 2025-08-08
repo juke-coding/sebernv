@@ -57,6 +57,7 @@ export default {
 
 <style scoped>
 /* Algemene header styling */
+/* Algemene header styling */
 .header {
   background-image: url("../assets/header-foto-1.png");
   background-size: cover;
@@ -69,7 +70,7 @@ export default {
 
 /* Inhoud van de header */
 .header-content {
-  max-width: 1350px;
+  max-width: 2000px;
   margin: 0 auto;
 }
 
@@ -142,4 +143,78 @@ p {
     margin-top: 10px;
   }
 }
+
+/* ✅ Grotere schermen - tekst wordt groter */
+/* Responsive aanpassingen */
+@media (min-width: 1200px) {
+  .header {
+    padding: 150px 20px;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  p {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .header {
+    padding: 180px 20px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  p {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .header {
+    padding: 210px 20px;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  p {
+    font-size: 1.7rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .header {
+    padding: 250px 20px;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  p {
+    font-size: 1.9rem;
+  }
+}
+
+@media (min-width: 2000px) {
+  .header {
+    padding: 280px 20px;
+  }
+
+  h1 {
+    font-size: 3.2rem;
+  }
+
+  p {
+    font-size: 2.1rem;
+  }
+}
+
+
 </style>

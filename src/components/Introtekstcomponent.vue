@@ -51,4 +51,27 @@ p {
     line-height: 1.7;
   }
 }
+
+@media (min-width: 1400px) {
+  p {
+    font-size: 20px;
+    width: 1100px;
+  }
+}
+
+@media (min-width: 1600px) {
+  p {
+    font-size: 24px;
+    width: 1300px;
+  }
+}
+
+@media (min-width: 1800px) {
+  p {
+    font-size: 27px;
+    width: 1500px;
+    padding-left: 50px;
+  }
+}
+
 </style>
