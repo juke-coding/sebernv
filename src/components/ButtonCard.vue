@@ -5,16 +5,8 @@
       <span class="arrow" :class="{ open: isOpen }">▼</span>
     </div>
     <p class="subtitle" :style="subtitleStyle"><em>{{ subtitle }}</em></p>
-
-    <transition
-        name="expand"
-        @enter="enter"
-        @after-enter="afterEnter"
-        @leave="leave"
-    >
-      <div v-if="isOpen" class="card-body">
-        <slot />
-      </div>
+    <transition name="expand" @enter="enter" @after-enter="afterEnter" @leave="leave">
+      <div v-if="isOpen" class="card-body"><slot /></div>
     </transition>
   </div>
 </template>
@@ -25,65 +17,46 @@ export default {
   props: {
     title: String,
     subtitle: String,
-    subtitleStyle: {
-      type: Object,
-      default: () => ({}),
-    },
+    subtitleStyle: { type: Object, default: () => ({}) },
     isOpen: Boolean,
   },
   methods: {
-    enter(element) {
-      element.style.position = 'absolute';
-      element.style.visibility = 'hidden';
-      element.style.height = 'auto';
-
-      const computedHeight = getComputedStyle(element).height;
-
-      element.style.position = null;
-      element.style.visibility = null;
-      element.style.height = 0;
-
-      // Trigger reflow
-      getComputedStyle(element).height;
-
-      requestAnimationFrame(() => {
-        element.style.height = computedHeight;
-      });
+    enter(el) {
+      el.style.position = 'absolute';
+      el.style.visibility = 'hidden';
+      el.style.height = 'auto';
+      const height = getComputedStyle(el).height;
+      el.style.position = el.style.visibility = null;
+      el.style.height = 0;
+      getComputedStyle(el).height;
+      requestAnimationFrame(() => el.style.height = height);
     },
-    afterEnter(element) {
-      element.style.height = 'auto';
-    },
-    leave(element) {
-      element.style.height = getComputedStyle(element).height;
-
-      // Trigger reflow
-      getComputedStyle(element).height;
-
-      requestAnimationFrame(() => {
-        element.style.height = 0;
-      });
+    afterEnter(el) { el.style.height = 'auto' },
+    leave(el) {
+      el.style.height = getComputedStyle(el).height;
+      getComputedStyle(el).height;
+      requestAnimationFrame(() => el.style.height = 0);
     },
   },
 };
 </script>
 
-
 <style scoped>
 .card {
-  width: 490px;
+  width: 100%;
   background: white;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-  padding: 25px 25px 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 1.2rem;
   cursor: pointer;
-  transition: box-shadow 0.2s ease;
-  border-radius: 7px;
-  align-self: flex-start;
+  transition: all 0.2s ease;
+  border-radius: 6px;
   position: relative;
   overflow: hidden;
+  box-sizing: border-box;
 }
 
 .card:hover {
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .card-header {
@@ -93,7 +66,7 @@ export default {
 }
 
 .title {
-  font-size: 1.18rem;
+  font-size: 1.1rem;
   font-weight: 500;
   color: #5269ea;
   margin: 0;
@@ -102,18 +75,16 @@ export default {
 }
 
 .subtitle {
-  margin-top: 15px;
-  font-size: 1.05rem;
+  margin-top: 10px;
+  font-size: 0.95rem;
   color: #444;
-  line-height: 1.6;
-  transition: margin-bottom 0.3s ease;
+  line-height: 1.5;
 }
 
 .arrow {
-  font-size: 1.2rem;
+  font-size: 1.2em;
   color: #5269ea;
   transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-  display: inline-block;
   transform-origin: center;
 }
 
@@ -122,14 +93,12 @@ export default {
 }
 
 .card-body {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #333;
-  line-height: 1.7;
-  padding-top: 1px;
-  will-change: height;
+  line-height: 1.6;
+  padding-top: 8px;
 }
 
-/* Diep genestelde transition classes voor Vue's transition naam "expand" */
 ::v-deep(.expand-enter-active),
 ::v-deep(.expand-leave-active) {
   transition: height 0.4s ease-in-out;
@@ -140,4 +109,5 @@ export default {
 ::v-deep(.expand-leave-to) {
   height: 0 !important;
 }
+
 </style>

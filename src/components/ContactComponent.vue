@@ -138,10 +138,10 @@ export default {
         }
 
         const response = await emailjs.send(
-            process.env.VUE_APP_EMAILJS_SERVICE_ID || 'service_l2ljj4f',
-            process.env.VUE_APP_EMAILJS_TEMPLATE_ID || 'template_v6k6vx4',
+            import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_l2ljj4f',
+            import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_v6k6vx4',
             templateParams,
-            process.env.VUE_APP_EMAILJS_PUBLIC_KEY || 'RHYx2vJiXKjoxS_81'
+            import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'RHYx2vJiXKjoxS_81'
         );
 
         if (response.status === 200) {
@@ -189,9 +189,9 @@ export default {
     console.log('ContactComponent mounted');
     console.log('EmailJS available:', typeof emailjs !== 'undefined');
     console.log('Environment:', {
-      service: process.env.VUE_APP_EMAILJS_SERVICE_ID,
-      template: process.env.VUE_APP_EMAILJS_TEMPLATE_ID,
-      key: process.env.VUE_APP_EMAILJS_PUBLIC_KEY
+      service: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      key: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
     });
   }
 };

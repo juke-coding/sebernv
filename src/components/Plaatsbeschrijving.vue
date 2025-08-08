@@ -1,4 +1,5 @@
 <template>
+  <!-- Template blijft exact hetzelfde -->
   <section class="plaatsbeschrijving-detail">
     <h2>{{ $t("detailedPlaceDescription.title") }}</h2>
     <p class="intro">{{ $t("detailedPlaceDescription.intro") }}</p>
@@ -11,7 +12,7 @@
       </p>
     </div>
 
-      <p class="bold">
+    <p class="bold">
       {{ $t("detailedPlaceDescription.stepsIntro") }}
       <span class="link">{{ $t("detailedPlaceDescription.linkText") }}</span>
       {{ $t("detailedPlaceDescription.stepsOutro") }}
@@ -40,7 +41,6 @@
 export default {
   name: "PlaatsbeschrijvingDetail",
 };
-
 </script>
 
 <style scoped>
@@ -62,7 +62,6 @@ h2 {
   margin-bottom: 2rem;
   font-weight: 600;
 }
-
 
 .bold {
   font-weight: 600;
@@ -108,5 +107,160 @@ h2 {
 
 .plaatsbeschrijving-detail > :last-child {
   margin-bottom: 5px;
+}
+
+
+@media (min-width: 1024px) {
+  .plaatsbeschrijving-detail {
+    max-width: 900px;
+    padding: 0 40px;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .intro {
+    font-size: 1.4rem;
+  }
+
+  .bold {
+    font-size: 1.35rem;
+  }
+
+  .steps,
+  .checklist {
+    font-size: 1.2rem;
+  }
+
+  .paragraphs-container {
+    font-size: 1.3rem;
+  }
+}
+
+/* Responsieve aanpassingen voor grote schermen */
+@media (min-width: 1200px) {
+  .plaatsbeschrijving-detail {
+    max-width: 910px;
+    padding: 0 40px;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+  }
+
+  .intro {
+    font-size: 1.3rem;
+  }
+
+  .bold {
+    font-size: 1.35rem;
+  }
+
+  .steps,
+  .checklist {
+    font-size: 1.2rem;
+  }
+
+  .paragraphs-container {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .plaatsbeschrijving-detail {
+    max-width: 1100px;
+    padding: 0 40px;
+  }
+
+  h2 {
+    font-size: 1.85rem;
+  }
+
+  .intro {
+    font-size: 1.4rem;
+  }
+
+  .bold {
+    font-size: 1.35rem;
+  }
+
+  .steps,
+  .checklist {
+    font-size: 1.2rem;
+  }
+
+  .paragraphs-container {
+    font-size: 1.3rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .plaatsbeschrijving-detail {
+    max-width: 1100px;
+  }
+
+  h2 {
+    font-size: 1.95rem;
+  }
+
+  .intro {
+    font-size: 1.45rem;
+  }
+
+  .paragraphs-container {
+    font-size: 1.35rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .plaatsbeschrijving-detail {
+    max-width: 1300px;
+    padding: 0 60px;
+  }
+
+  h2 {
+    font-size: 2.2rem;
+  }
+
+  .intro {
+    font-size: 1.5rem;
+  }
+
+  .bold {
+    font-size: 1.4rem;
+  }
+
+  .steps,
+  .checklist {
+    font-size: 1.25rem;
+  }
+
+  .paragraphs-container {
+    font-size: 1.4rem;
+    margin: 40px 0;
+  }
+
+  .description-paragraph {
+    margin-bottom: 20px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .plaatsbeschrijving-detail {
+    max-width: 1450px;
+  }
+
+  h2 {
+    font-size: 2.3rem;
+  }
+
+  .intro {
+    font-size: 1.6rem;
+  }
+
+  .paragraphs-container {
+    font-size: 1.45rem;
+  }
 }
 </style>

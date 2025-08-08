@@ -1,4 +1,5 @@
 <template>
+  <!-- Template blijft exact hetzelfde -->
   <div class="services-container">
     <h2 class="services-title">{{ $t('services.title') }}</h2>
     <p class="services-description">{{ $t('services.description') }}</p>
@@ -44,36 +45,37 @@ export default {
 <style scoped>
 .services-container {
   text-align: center;
-  padding: 2rem 1rem;
+  padding: 3rem 1.5rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .services-title {
-  font-size: clamp(2rem, 2.4vw, 5rem);
-  margin-bottom: 1rem;
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
   color: #687be4;
   font-weight: 700;
 }
 
 .services-description {
-  font-size: clamp(1.1rem, 1.5vw, 2rem);
+  font-size: 1.2rem;
   color: #555;
   margin-bottom: 3rem;
   line-height: 1.6;
-  max-width: 1200px;
+  max-width: 1000px;
   margin-left: auto;
   margin-right: auto;
 }
 
 .services-grid {
   display: flex;
-  justify-content: space-between;
-  gap: 1.5rem;
+  justify-content: center;
+  gap: 1.8rem;
 }
 
 .service-item {
   flex: 1;
+  max-width: 350px;
   position: relative;
   min-width: 0;
 }
@@ -83,6 +85,7 @@ export default {
   height: 100%;
   aspect-ratio: 2.6/4;
   overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .service-image {
@@ -102,31 +105,164 @@ export default {
   bottom: 0;
   left: 0;
   right: 0;
-  background: rgba(104, 123, 228, 0.75);
+  background: rgba(104, 123, 228, 0.85);
   color: white;
-  padding: clamp(8px, 2vw, 12px);
-  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
-  font-weight: 500;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Responsieve aanpassingen */
+
+@media (min-width: 1200px) {
+  .services-container {
+    max-width: 1080px;
+    padding: 3.5rem 2rem;
+  }
+
+  .services-title {
+    font-size: 2.2rem;
+  }
+
+  .services-description {
+    font-size: 1.3rem;
+    max-width: 1100px;
+  }
+
+  .services-grid {
+    gap: 2.2rem;
+  }
+
+  .service-item {
+    max-width: 380px;
+  }
+
+  .caption-overlay {
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .services-container {
+    max-width: 1100px;
+    padding: 3.5rem 2rem;
+  }
+
+  .services-title {
+    font-size: 2.5rem;
+  }
+
+  .services-description {
+    font-size: 1.3rem;
+    max-width: 1100px;
+  }
+
+  .services-grid {
+    gap: 2.2rem;
+  }
+
+  .service-item {
+    max-width: 380px;
+  }
+
+  .caption-overlay {
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .services-container {
+    max-width: 1400px;
+    padding: 4rem 2rem;
+  }
+
+  .services-title {
+    font-size: 2.8rem;
+  }
+
+  .services-description {
+    font-size: 1.4rem;
+    max-width: 1200px;
+  }
+
+  .service-item {
+    max-width: 400px;
+  }
+
+  .caption-overlay {
+    font-size: 1.3rem;
+    padding: 1.2rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .services-container {
+    max-width: 1450px;
+    padding: 5rem 3rem;
+  }
+
+  .services-title {
+    font-size: 3.2rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .services-description {
+    font-size: 1.6rem;
+    max-width: 1400px;
+    margin-bottom: 5.5rem;
+    line-height: 1.7;
+  }
+
+  .services-grid {
+    gap: 3.5rem;
+  }
+
+  .service-item {
+    max-width: 480px;
+  }
+
+
+  .caption-overlay {
+    font-size: 1.5rem;
+    padding: 1.5rem;
+  }
 }
 
 @media (max-width: 1024px) {
   .services-grid {
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
   .caption-overlay {
-    font-size: 0.95rem;
+    font-size: 1rem;
+    padding: 0.9rem;
   }
 }
 
 @media (max-width: 768px) {
+  .services-container {
+    padding: 2rem 1rem;
+    max-width: 100%;
+  }
+
+  .services-title {
+    font-size: 2rem;
+  }
+
+  .services-description {
+    font-size: 1.1rem;
+    margin-bottom: 2.5rem;
+  }
+
   .services-grid {
     flex-direction: column;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 1.8rem;
   }
 
   .service-item {
-    margin-bottom: 0;
+    max-width: 450px;
+    width: 100%;
   }
 
   .image-container {
@@ -136,16 +272,21 @@ export default {
 
 @media (max-width: 480px) {
   .services-container {
-    padding: 1.5rem 0.5rem;
+    padding: 1.5rem 0.8rem;
+  }
+
+  .services-title {
+    font-size: 1.8rem;
   }
 
   .services-description {
+    font-size: 1rem;
     padding: 0 0.5rem;
   }
 
   .caption-overlay {
-    font-size: 0.85rem;
-    padding: 8px;
+    font-size: 0.9rem;
+    padding: 0.8rem;
   }
 }
 </style>
