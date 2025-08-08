@@ -110,4 +110,42 @@ export default {
   height: 0 !important;
 }
 
+@media (min-width: 1200px) {
+  .title {  /* Gebruik de class selector ipv h3 tag selector */
+    font-size: 1.2rem; /* Iets subtieler dan 40px voor betere verhoudingen */
+  }
+  .subtitle{
+    font-size: 1rem;
+  }
+}
+
+
+@media (min-width: 1800px) {
+  .title {
+    font-size: 1.4rem;
+  }
+
+  .subtitle {
+    font-size: 1.1em;
+    white-space: normal; /* Sta normale line-breaks toe */
+    overflow: visible; /* Zorg dat alle tekst zichtbaar is */
+    min-width: 400px; /* Laat de card uitrekken voor de inhoud */
+  }
+}
+
+
+@media (min-width: 2000px) {
+  .title {
+    font-size: 1.6rem;
+  }
+
+  .subtitle {
+    font-size: 1.3em;
+    white-space: normal; /* Sta normale line-breaks toe */
+    overflow: visible; /* Zorg dat alle tekst zichtbaar is */
+    min-width: 450px; /* Laat de card uitrekken voor de inhoud */
+  }
+}
+
+
 </style>

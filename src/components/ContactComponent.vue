@@ -337,6 +337,157 @@ input, textarea {
   cursor: not-allowed;
 }
 
+@media (min-width: 1200px) {
+  .contact-container {
+    max-width: 1000px;
+    padding: 3rem;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+
+  .contact-info,
+  .contact-details,
+  .contact-details1 {
+    font-size: 1.3rem;
+  }
+
+  .contact-form {
+    padding-top: 50px;
+  }
+
+  input, textarea {
+    font-size: 1.2rem;
+  }
+
+  .submit-btn {
+    padding: 1rem 1.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .contact-container {
+    max-width: 1100px;
+    padding: 3.5rem;
+    gap: 4rem;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-info {
+    font-size: 1.25rem;
+  }
+
+  .contact-details {
+    margin-top: 3.5rem;
+    line-height: 1.2;
+  }
+
+  .contact-details1 {
+    margin-top: 2.5rem;
+  }
+
+  .form-row {
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 2rem;
+  }
+
+  .fixed-textarea {
+    height: 120px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .contact-container {
+    max-width: 1250px;
+    padding: 4rem;
+  }
+
+  h1 {
+    font-size: 2.4rem;
+  }
+
+  .contact-info {
+    font-size: 1.3rem;
+  }
+
+  .contact-details,
+  .contact-details1 {
+    font-size: 1.15rem;
+  }
+
+  .form-group {
+    min-width: 220px;
+  }
+
+  input, textarea {
+    font-size: 1.15rem;
+    padding: 0.6rem 0;
+  }
+
+  .submit-btn {
+    padding: 1.1rem 1.5rem;
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .contact-container {
+    max-width: 1350px;
+    padding: 5rem;
+    gap: 5rem;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    margin-bottom: 2rem;
+  }
+
+  .contact-info {
+    font-size: 1.4rem;
+  }
+
+  .contact-details {
+    margin-top: 4rem;
+  }
+
+  .contact-details1 {
+    margin-top: 3rem;
+  }
+
+  .form-row {
+    gap: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 2.5rem;
+  }
+
+  .fixed-textarea {
+    height: 150px;
+  }
+
+  .submit-btn {
+    padding: 1.2rem 1.5rem;
+    font-size: 1.2rem;
+  }
+
+  .input-line {
+    height: 2px;
+  }
+}
+
+
+/* Bestaande media query voor kleinere schermen blijft hetzelfde */
 @media (max-width: 768px) {
   .contact-container {
     flex-direction: column;
