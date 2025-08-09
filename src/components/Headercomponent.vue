@@ -57,7 +57,6 @@ export default {
 
 <style scoped>
 /* Algemene header styling */
-/* Algemene header styling */
 .header {
   background-image: url("../assets/header-foto-1.png");
   background-size: cover;
@@ -101,20 +100,21 @@ p {
   transition: all 0.3s ease;
   margin: 10px;
   border: none;
+  min-width: 160px;
 }
 
 /* Linkerknop (donkerblauw) */
 .header-button1 {
   background-color: #687BE4;
   color: white;
-  padding: 14px 15px;
+  padding: 14px 20px;
 }
 
 /* Rechterknop (lichtblauw met rand) */
 .header-button {
   background-color: white;
   color: #687BE4;
-  padding: 14px 15px;
+  padding: 14px 20px;
 }
 
 /* Hover-effecten */
@@ -127,7 +127,7 @@ p {
   color: #3f51b5;
 }
 
-/* Responsief */
+/* Responsief voor mobiel */
 @media (max-width: 768px) {
   h1 {
     font-size: 2rem;
@@ -141,11 +141,13 @@ p {
   .header-button1 {
     width: 100%;
     margin-top: 10px;
+    font-size: 1rem;
+    padding: 12px 15px;
+    min-width: unset;
   }
 }
 
-/* ✅ Grotere schermen - tekst wordt groter */
-/* Responsive aanpassingen */
+/* Responsieve aanpassingen voor grotere schermen */
 @media (min-width: 1200px) {
   .header {
     padding: 150px 20px;
@@ -157,6 +159,13 @@ p {
 
   p {
     font-size: 1.3rem;
+  }
+
+  .header-button,
+  .header-button1 {
+    font-size: 1.1rem;
+    padding: 12px 18px;
+    min-width: 130px;
   }
 }
 
@@ -172,6 +181,13 @@ p {
   p {
     font-size: 1.5rem;
   }
+
+  .header-button,
+  .header-button1 {
+    font-size: 1.15rem;
+    padding: 13px 20px;
+    min-width: 140px;
+  }
 }
 
 @media (min-width: 1600px) {
@@ -185,6 +201,14 @@ p {
 
   p {
     font-size: 1.7rem;
+  }
+
+  .header-button,
+  .header-button1 {
+    font-size: 1.2rem;
+    padding: 14px 22px;
+    min-width: 150px;
+    margin: 10px;
   }
 }
 
@@ -200,6 +224,14 @@ p {
   p {
     font-size: 1.9rem;
   }
+
+  .header-button,
+  .header-button1 {
+    font-size: 1.25rem;
+    padding: 15px 24px;
+    min-width: 160px;
+    margin: 10px;
+  }
 }
 
 @media (min-width: 2000px) {
@@ -214,7 +246,13 @@ p {
   p {
     font-size: 2.1rem;
   }
+
+  .header-button,
+  .header-button1 {
+    font-size: 1.3rem;
+    padding: 16px 26px;
+    min-width: 170px;
+    margin: 12px;
+  }
 }
-
-
 </style>
