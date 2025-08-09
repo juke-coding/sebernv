@@ -77,9 +77,9 @@ const messages = {
       city: "B-3293 Diest",
       country: "Belgium",
       businessEmail: "Email",
-      email: "immoseber@yahoo.com",
+      email: "{'immoseber@yahoo.com'}",
       businessPhone: "Number",
-      phone: "+32 (0)470 08 60 73",
+      phone: "{'+32 (0)470 08 60 73'}",
       businessKBO: "KBO",
       KBO: "BE 0437.088.532"
     },
@@ -276,7 +276,7 @@ const messages = {
     }
   },
 
-nl: {
+  nl: {
     footer: {
       logoAlt: "Bedrijfslogo",
       services: "Diensten",
@@ -352,9 +352,9 @@ nl: {
       city: "B-3293 Diest",
       country: "België",
       businessEmail: "Email",
-      email: "immoseber@yahoo.com",
+      email: "{'immoseber@yahoo.com'}",
       businessPhone: "Nummer",
-      phone: "+32 (0)470 08 60 73",
+      phone: "{'+32 (0)470 08 60 73'}",
       businessKBO: "KBO",
       KBO: "BE 0437.088.532"
     },
@@ -533,7 +533,7 @@ nl: {
       },
       retention: {
         title: "Gegevensbewaring",
-        content: "We bewaren uw persoonsgegevens alleen zolang als nodig is om de doeleinden te vervullen waarvoor ze zijn verzameld, tenzij een langere bewaartermijn wettelijk verplicht is."
+        content: "We bewaren uw persoonsgegevens alleen zolang als nodig is om die doeleinden te vervullen waarvoor ze zijn verzameld, tenzij een langere bewaartermijn wettelijk verplicht is."
       },
       contact: {
         title: "Contacteer ons",
@@ -542,15 +542,15 @@ nl: {
         phone: "Telefoon"
       }
     },
-      notFound: {
-        title: "Pagina niet gevonden",
-            description: "De pagina die je zoekt bestaat niet of is verplaatst. Controleer de URL of ga terug naar de homepage.",
-            homeLink: "Naar de homepage",
-            pageTitle: "Pagina niet gevonden - 404",
-            metaDescription: "De pagina die je zoekt is niet gevonden"
-      }
-    },
-fr: {
+    notFound: {
+      title: "Pagina niet gevonden",
+      description: "De pagina die je zoekt bestaat niet of is verplaatst. Controleer de URL of ga terug naar de homepage.",
+      homeLink: "Naar de homepage",
+      pageTitle: "Pagina niet gevonden - 404",
+      metaDescription: "De pagina die je zoekt is niet gevonden"
+    }
+  },
+  fr: {
     footer: {
       logoAlt: "Logo de l'entreprise",
       services: "Services",
@@ -626,9 +626,9 @@ fr: {
       city: "B-3293 Diest",
       country: "Belgique",
       businessEmail: "E-mail",
-      email: "immoseber@yahoo.com",
+      email: "{'immoseber@yahoo.com'}",
       businessPhone: "Numéro",
-      phone: "+32 (0)470 08 60 73",
+      phone: "{'+32 (0)470 08 60 73'}",
       businessKBO: "KBO",
       KBO: "BE 0437.088.532"
     },
@@ -816,15 +816,15 @@ fr: {
         phone: "Téléphone"
       }
     },
-      notFound: {
-        title: "Page introuvable",
-        description: "La page que vous recherchez n'existe pas ou a été déplacée. Vérifiez l'URL ou retournez à la page d'accueil.",
-        homeLink: "Retour à la page d'accueil",
-        pageTitle: "Page introuvable - 404",
-        metaDescription: "La page que vous recherchez est introuvable"
-      }
+    notFound: {
+      title: "Page introuvable",
+      description: "La page que vous recherchez n'existe pas ou a été déplacée. Vérifiez l'URL ou retournez à la page d'accueil.",
+      homeLink: "Retour à la page d'accueil",
+      pageTitle: "Page introuvable - 404",
+      metaDescription: "La page que vous recherchez est introuvable"
     }
   }
+}
 
 export default createI18n({
   legacy: false,

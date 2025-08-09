@@ -124,6 +124,12 @@ export default {
   font-size: 1.2rem;
   white-space: nowrap;
   cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav router-link:hover {
+  color: #687BE4;
 }
 
 .footer-social {
@@ -136,6 +142,12 @@ export default {
 .social-icon {
   color: #687BE4;
   font-size: 24px;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.1);
+  color: #5269ea;
 }
 
 .second-row,
@@ -156,7 +168,171 @@ export default {
   color: #687BE4;
 }
 
-/* Responsieve aanpassingen */
+/* Responsieve aanpassingen voor grote schermen */
+@media (min-width: 1200px) {
+  .footer {
+    padding: 42px 30px;
+  }
+
+  .footer-row {
+    max-width: 1150px;
+    padding: 10px 0;
+  }
+
+  .footer-logo img {
+    height: 72px;
+  }
+
+  .footer-nav {
+    gap: 22px;
+    padding-right: 45px;
+  }
+
+  .footer-nav a {
+    font-size: 1.2rem;
+  }
+
+  .footer-social {
+    gap: 16px;
+  }
+
+  .social-icon {
+    font-size: 25px;
+  }
+
+  .second-row p,
+  .third-row p {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1400px) {
+  .footer {
+    padding: 45px 35px;
+  }
+
+  .footer-row {
+    max-width: 1350px;
+    padding: 12px 0;
+  }
+
+  .footer-logo img {
+    height: 75px;
+  }
+
+  .footer-nav {
+    gap: 25px;
+    padding-right: 50px;
+  }
+
+  .footer-nav a {
+    font-size: 1.25rem;
+  }
+
+  .footer-social {
+    gap: 18px;
+  }
+
+  .social-icon {
+    font-size: 26px;
+  }
+
+  .first-row {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+  }
+
+  .second-row p,
+  .third-row p {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .footer {
+    padding: 48px 40px;
+  }
+
+  .footer-row {
+    max-width: 1500px;
+    padding: 15px 0;
+  }
+
+  .footer-logo img {
+    height: 78px;
+  }
+
+  .footer-nav {
+    gap: 28px;
+    padding-right: 55px;
+  }
+
+  .footer-nav a {
+    font-size: 1.28rem;
+  }
+
+  .footer-social {
+    gap: 20px;
+  }
+
+  .social-icon {
+    font-size: 27px;
+  }
+
+  .first-row {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+  }
+
+  .second-row p,
+  .third-row p {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1800px) {
+  .footer {
+    padding: 50px 45px;
+  }
+
+  .footer-row {
+    max-width: 1700px;
+    padding: 18px 0;
+  }
+
+  .footer-logo img {
+    height: 80px;
+  }
+
+  .footer-nav {
+    gap: 30px;
+    padding-right: 60px;
+  }
+
+  .footer-nav a {
+    font-size: 1.3rem;
+  }
+
+  .footer-social {
+    gap: 22px;
+  }
+
+  .social-icon {
+    font-size: 28px;
+  }
+
+  .first-row {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+  }
+
+  .second-row p,
+  .third-row p {
+    font-size: 16px;
+  }
+}
+
+/* Originele responsive breakpoints behouden */
 @media (max-width: 992px) {
   .first-row {
     flex-direction: column;
@@ -172,6 +348,7 @@ export default {
 
   .footer-nav {
     order: 2;
+    padding-right: 0;
   }
 
   .footer-social {

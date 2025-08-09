@@ -64,12 +64,25 @@ export default {
     },
     toggleLanguageDropdown() {
       this.showLanguageDropdown = !this.showLanguageDropdown;
+      if (this.showLanguageDropdown) {
+        document.addEventListener('click', this.handleClickOutside);
+      } else {
+        document.removeEventListener('click', this.handleClickOutside);
+      }
+    },
+    handleClickOutside(event) {
+      const switcher = this.$el.querySelector('.custom-language-switcher');
+      if (switcher && !switcher.contains(event.target)) {
+        this.showLanguageDropdown = false;
+        document.removeEventListener('click', this.handleClickOutside);
+      }
     },
     selectLanguage(locale) {
       this.changeLanguage(locale.code);
       this.currentFlag = locale.flag;
       this.currentLabel = locale.label;
       this.showLanguageDropdown = false;
+      document.removeEventListener('click', this.handleClickOutside);
     },
     changeLanguage(localeCode) {
       this.$i18n.locale = localeCode;
@@ -126,18 +139,22 @@ export default {
   margin-left: 15px;
 }
 .selected-language {
+  font-size: 14px;           /* Iets kleiner */
+  padding: 6px 10px;         /* Compactere padding */
+  min-width: 90px;           /* Voorkomt te kleine knop */
+  border-radius: 4px;
   display: flex;
   align-items: center;
+  gap: 6px;                  /* Spacing tussen vlag + tekst + pijl */
   background: none;
   border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 5px 10px;
   cursor: pointer;
-  font-size: 14px;
-  transition: all 0.3s ease;
+  transition: background-color 0.3s ease, padding 0.3s ease;
 }
-.selected-language:hover {
+.selected-language:hover,
+.selected-language:focus {
   background-color: #f5f5f5;
+  outline: none;
 }
 .dropdown-arrow {
   margin-left: 8px;
@@ -146,29 +163,33 @@ export default {
 .language-dropdown {
   position: absolute;
   top: 100%;
-  right: 0;
+  left: 0; /* links uitlijnen */
   background: white;
   border: 1px solid #ddd;
   border-radius: 4px;
-  padding: 5px 0;
+  padding: 6px 0;
   z-index: 100;
-  min-width: 100px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  font-size: 13px;
+  white-space: nowrap; /* voorkom breken van labels */
+  min-width: 100%; /* zelfde breedte als knop */
+  width: auto;
 }
+
 .language-option {
   display: flex;
   align-items: center;
-  padding: 5px 15px;
+  padding: 6px 12px;         /* Compactere opties */
   cursor: pointer;
+  gap: 8px;
   transition: background-color 0.2s;
 }
 .language-option:hover {
   background-color: #f5f5f5;
 }
 .flag-icon {
-  width: 20px;
-  height: 15px;
-  margin-right: 8px;
+  width: 18px;               /* Consistent kleine vlaggetjes */
+  height: auto;
 }
 
 /* Navbar algemene styling */
@@ -202,7 +223,7 @@ export default {
 .navbar-links router-link {
   text-decoration: none;
   color: rgb(79, 79, 79);
-  font-size: 18px;
+  font-size: 22px;
   transition: color 0.3s ease;
 }
 .navbar-links a:hover,
@@ -260,7 +281,6 @@ export default {
   .hamburger {
     display: block;
   }
-
   .navbar-links {
     position: fixed;
     top: 0;
@@ -278,11 +298,9 @@ export default {
     justify-content: flex-start;
     gap: 20px;
   }
-
   .navbar-links.active {
     right: 0;
   }
-
   .navbar-links a {
     margin: 0;
     font-size: 18px;
@@ -290,12 +308,10 @@ export default {
     padding: 10px 0;
     border-bottom: 1px solid #f0f0f0;
   }
-
   .custom-language-switcher {
     margin-top: 10px;
     width: 100%;
   }
-
   .language-dropdown {
     right: auto;
     left: 0;
@@ -307,39 +323,156 @@ export default {
   .navbar {
     padding: 8px 10px;
   }
-
   .navbar-logo img {
     height: 45px;
   }
-
   .navbar-links {
     width: 100%;
     padding: 70px 20px 20px;
     gap: 16px;
   }
-
   .navbar-links a {
     font-size: 16px;
   }
-
   .selected-language {
-    font-size: 13px;
-    padding: 5px 8px;
+    font-size: 12px;
+    padding: 4px 8px;
+    min-width: 75px;
   }
-
   .flag-icon {
-    width: 18px;
-    height: 14px;
-    margin-right: 6px;
+    width: 16px;
   }
-
   .dropdown-arrow {
     font-size: 8px;
   }
-
   .language-dropdown {
     min-width: 90px;
+    font-size: 12px;
+  }
+  .language-option {
+    padding: 5px 10px;
   }
 }
 
+/* Extra breakpoints voor grotere schermen */
+/* 1200px en groter */
+@media (min-width: 1200px) {
+  .navbar {
+    padding: 10px 3.5%;
+  }
+  .navbar-logo img {
+    height: 70px;
+  }
+  .navbar-links {
+    gap: 20px;
+  }
+  .navbar-links a,
+  .navbar-links router-link {
+    font-size: 15px;
+  }
+  .selected-language {
+    font-size: 12px;
+    padding: 8px 14px;
+    min-width: auto;
+  }
+  .flag-icon {
+    width: 19px;
+    height: 18px;
+  }
+  .hamburger {
+    padding: 14px;
+  }
+  .hamburger-icon,
+  .hamburger-icon::before,
+  .hamburger-icon::after {
+    width: 28px;
+    height: 3px;
+  }
+  .hamburger-icon::before {
+    top: -9px;
+  }
+  .hamburger-icon::after {
+    top: 9px;
+  }
+}
+
+/* 1400px en groter */
+@media (min-width: 1400px) {
+  .navbar {
+    padding: 12px 7%;
+  }
+  .navbar-logo img {
+    height: 80px;
+  }
+  .navbar-links {
+    gap: 30px;
+  }
+  .navbar-links a,
+  .navbar-links router-link {
+    font-size: 18px;
+  }
+  .selected-language {
+    font-size: 15px;
+    padding: 10px 16px;
+  }
+  .flag-icon {
+    width: 19px;
+    height: 20px;
+  }
+  .hamburger {
+    padding: 16px;
+  }
+  .hamburger-icon,
+  .hamburger-icon::before,
+  .hamburger-icon::after {
+    width: 32px;
+    height: 3px;
+  }
+  .hamburger-icon::before {
+    top: -10px;
+  }
+  .hamburger-icon::after {
+    top: 10px;
+  }
+}
+
+/* 1600px en groter */
+@media (min-width: 1600px) {
+  .navbar {
+    padding: 16px 9%;
+  }
+  .navbar-logo img {
+    height: 100px;
+  }
+  .navbar-links {
+    gap: 40px;
+  }
+  .navbar-links a,
+  .navbar-links router-link {
+    font-size: 21px;
+  }
+  .selected-language {
+    font-size: 18px;
+    padding: 12px 18px;
+  }
+  .flag-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .hamburger {
+    padding: 20px;
+  }
+  .hamburger-icon,
+  .hamburger-icon::before,
+  .hamburger-icon::after {
+    width: 38px;
+    height: 3px;
+  }
+  .hamburger-icon::before {
+    top: -11px;
+  }
+  .hamburger-icon::after {
+    top: 11px;
+  }
+}
 </style>

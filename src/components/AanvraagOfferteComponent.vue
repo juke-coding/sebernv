@@ -174,23 +174,27 @@ export default {
   justify-content: center;
   align-items: center;
   z-index: 9999;
+  padding: 1rem;
+  box-sizing: border-box;
 }
 
 .modal-content {
   background: white;
-  padding: 32px 28px;
+  padding: 28px 24px;
   border-radius: 12px;
   max-width: 600px;
   width: 100%;
   box-sizing: border-box;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
   text-align: left;
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 h2 {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   font-weight: 700;
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   text-align: center;
   color: #333;
   line-height: 1.3;
@@ -199,7 +203,7 @@ h2 {
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 16px;
 }
 
 .form-group {
@@ -212,19 +216,19 @@ h2 {
 }
 
 label {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
   color: #444;
 }
 
 input,
 select,
 textarea {
-  padding: 10px 12px;
+  padding: 9px 11px;
   border-radius: 6px;
   border: 1px solid #ccc;
-  font-size: 1rem;
+  font-size: 0.95rem;
   box-sizing: border-box;
   background: #fff;
   color: #333;
@@ -241,31 +245,31 @@ textarea:focus {
 
 textarea {
   resize: vertical;
-  min-height: 80px;
+  min-height: 75px;
 }
 
 .disclaimer {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   font-style: italic;
   color: #777;
-  margin-top: -6px;
+  margin-top: -4px;
   text-align: center;
 }
 
 .form-actions {
   display: flex;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 button[type="submit"] {
   background-color: #687be4;
   color: white;
   border: none;
-  padding: 12px 20px;
-  font-size: 1rem;
+  padding: 11px 18px;
+  font-size: 0.95rem;
   border-radius: 6px;
   cursor: pointer;
   transition: 0.3s background-color;
@@ -285,9 +289,9 @@ button[type="submit"]:disabled {
   border: 1px solid #687be4;
   color: #687be4;
   font-weight: 600;
-  padding: 12px 20px;
+  padding: 11px 18px;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
   transition: 0.2s all;
 }
@@ -296,48 +300,48 @@ button[type="submit"]:disabled {
   background: #eff0fe;
 }
 
-/* Nieuwe confirmation-styling */
+/* Confirmation styling */
 .confirmation-message {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 16px;
+  padding: 20px 12px;
   text-align: center;
   color: #2a7f2a;
   animation: fadeIn 0.4s ease-out;
 }
 
 .confirmation-icon {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   animation: popIn 0.4s ease-out;
 }
 
 .confirmation-icon svg {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
 }
 
 .confirmation-message h3 {
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-weight: 700;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   color: #2a7f2a;
 }
 
 .confirmation-text {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: #333;
-  margin-bottom: 20px;
-  max-width: 420px;
+  margin-bottom: 18px;
+  max-width: 380px;
 }
 
 .confirmation-close-btn {
   background-color: #2a7f2a;
   color: white;
-  padding: 12px 20px;
+  padding: 11px 18px;
   border: none;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -369,22 +373,399 @@ button[type="submit"]:disabled {
   }
 }
 
+/* Responsiviteit voor grote schermen */
+@media (min-width: 1200px) {
+  .modal-content {
+    max-width: 650px;
+    padding: 32px 28px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    margin-bottom: 22px;
+  }
+
+  .form-grid {
+    gap: 18px;
+  }
+
+  label {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 10px 12px;
+    font-size: 1rem;
+  }
+
+  textarea {
+    min-height: 80px;
+  }
+
+  .disclaimer {
+    font-size: 0.85rem;
+  }
+
+  button[type="submit"],
+  .close-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+
+  .confirmation-message {
+    padding: 24px 16px;
+  }
+
+  .confirmation-icon svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .confirmation-message h3 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+
+  .confirmation-text {
+    font-size: 1rem;
+    margin-bottom: 20px;
+    max-width: 420px;
+  }
+
+  .confirmation-close-btn {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  .modal-content {
+    max-width: 700px;
+    padding: 36px 32px;
+  }
+
+  h2 {
+    font-size: 1.7rem;
+    margin-bottom: 24px;
+  }
+
+  .form-grid {
+    gap: 20px;
+  }
+
+  label {
+    font-size: 1rem;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 11px 13px;
+    font-size: 1.05rem;
+  }
+
+  textarea {
+    min-height: 85px;
+  }
+
+  .disclaimer {
+    font-size: 0.88rem;
+  }
+
+  button[type="submit"],
+  .close-btn {
+    padding: 13px 22px;
+    font-size: 1.05rem;
+  }
+
+  .confirmation-message {
+    padding: 26px 18px;
+  }
+
+  .confirmation-icon svg {
+    width: 64px;
+    height: 64px;
+  }
+
+  .confirmation-message h3 {
+    font-size: 1.6rem;
+  }
+
+  .confirmation-text {
+    font-size: 1.05rem;
+    max-width: 450px;
+  }
+
+  .confirmation-close-btn {
+    padding: 13px 22px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 1600px) {
+  .modal-content {
+    max-width: 750px;
+    padding: 40px 36px;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+    margin-bottom: 26px;
+  }
+
+  .form-grid {
+    gap: 22px;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 12px 14px;
+    font-size: 1.08rem;
+  }
+
+  textarea {
+    min-height: 90px;
+  }
+
+  .disclaimer {
+    font-size: 0.9rem;
+  }
+
+  button[type="submit"],
+  .close-btn {
+    padding: 14px 24px;
+    font-size: 1.08rem;
+  }
+
+  .confirmation-message {
+    padding: 28px 20px;
+  }
+
+  .confirmation-icon svg {
+    width: 68px;
+    height: 68px;
+  }
+
+  .confirmation-message h3 {
+    font-size: 1.65rem;
+  }
+
+  .confirmation-text {
+    font-size: 1.08rem;
+    max-width: 480px;
+  }
+
+  .confirmation-close-btn {
+    padding: 14px 24px;
+    font-size: 1.08rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .modal-content {
+    max-width: 800px;
+    padding: 44px 40px;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 28px;
+  }
+
+  .form-grid {
+    gap: 24px;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 13px 15px;
+    font-size: 1.1rem;
+  }
+
+  textarea {
+    min-height: 95px;
+  }
+
+  .disclaimer {
+    font-size: 0.92rem;
+  }
+
+  button[type="submit"],
+  .close-btn {
+    padding: 15px 26px;
+    font-size: 1.1rem;
+  }
+
+  .confirmation-message {
+    padding: 30px 22px;
+  }
+
+  .confirmation-icon svg {
+    width: 70px;
+    height: 70px;
+  }
+
+  .confirmation-message h3 {
+    font-size: 1.7rem;
+  }
+
+  .confirmation-text {
+    font-size: 1.1rem;
+    max-width: 500px;
+  }
+
+  .confirmation-close-btn {
+    padding: 15px 26px;
+    font-size: 1.1rem;
+  }
+}
+
+/* Mobile responsiviteit (verbeterd) */
 @media (max-width: 640px) {
+  .modal-overlay {
+    padding: 0.5rem;
+  }
+
+  .modal-content {
+    padding: 20px 16px;
+    border-radius: 8px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+  }
+
   .form-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
   .form-group.full {
     grid-column: span 1;
   }
 
+  label {
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+
+  textarea {
+    min-height: 65px;
+  }
+
+  .disclaimer {
+    font-size: 0.75rem;
+  }
+
   .form-actions {
     flex-direction: column;
     align-items: stretch;
+    gap: 8px;
+  }
+
+  button[type="submit"],
+  .close-btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+
+  .confirmation-message {
+    padding: 16px 8px;
+  }
+
+  .confirmation-icon svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .confirmation-message h3 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .confirmation-text {
+    font-size: 0.9rem;
+    margin-bottom: 14px;
+  }
+
+  .confirmation-close-btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 0.25rem;
+  }
+
+  .modal-content {
+    padding: 16px 12px;
   }
 
   h2 {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+  }
+
+  .form-grid {
+    gap: 10px;
+  }
+
+  label {
+    font-size: 0.8rem;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 7px 9px;
+    font-size: 0.85rem;
+  }
+
+  textarea {
+    min-height: 60px;
+  }
+
+  .disclaimer {
+    font-size: 0.7rem;
+  }
+
+  button[type="submit"],
+  .close-btn {
+    padding: 9px 14px;
+    font-size: 0.85rem;
+  }
+
+  .confirmation-icon svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .confirmation-message h3 {
+    font-size: 1.15rem;
+  }
+
+  .confirmation-text {
+    font-size: 0.85rem;
+  }
+
+  .confirmation-close-btn {
+    padding: 9px 14px;
+    font-size: 0.85rem;
   }
 }
 </style>

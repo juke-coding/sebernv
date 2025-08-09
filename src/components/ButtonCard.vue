@@ -53,6 +53,8 @@ export default {
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
+  /* FIX: Zorg dat elke card zijn eigen ruimte behoudt */
+  align-self: start;
 }
 
 .card:hover {
@@ -111,14 +113,13 @@ export default {
 }
 
 @media (min-width: 1200px) {
-  .title {  /* Gebruik de class selector ipv h3 tag selector */
-    font-size: 1.2rem; /* Iets subtieler dan 40px voor betere verhoudingen */
+  .title {
+    font-size: 1.2rem;
   }
   .subtitle{
     font-size: 1rem;
   }
 }
-
 
 @media (min-width: 1800px) {
   .title {
@@ -127,12 +128,11 @@ export default {
 
   .subtitle {
     font-size: 1.1em;
-    white-space: normal; /* Sta normale line-breaks toe */
-    overflow: visible; /* Zorg dat alle tekst zichtbaar is */
-    min-width: 400px; /* Laat de card uitrekken voor de inhoud */
+    white-space: normal;
+    overflow: visible;
+    min-width: 400px;
   }
 }
-
 
 @media (min-width: 2000px) {
   .title {
@@ -141,11 +141,9 @@ export default {
 
   .subtitle {
     font-size: 1.3em;
-    white-space: normal; /* Sta normale line-breaks toe */
-    overflow: visible; /* Zorg dat alle tekst zichtbaar is */
-    min-width: 450px; /* Laat de card uitrekken voor de inhoud */
+    white-space: normal;
+    overflow: visible;
+    min-width: 450px;
   }
 }
-
-
 </style>

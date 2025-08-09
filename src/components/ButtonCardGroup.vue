@@ -53,6 +53,9 @@ export default {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 30px;
+  /* FIX: Voorkom grid items van repositioneren */
+  grid-auto-rows: min-content;
+  align-items: start;
 }
 
 @media (max-width: 768px) {
@@ -60,7 +63,6 @@ export default {
     padding: 30px 40px;
   }
 }
-
 
 @media (min-width: 1024px) {
   .button-card-section {
@@ -115,6 +117,4 @@ export default {
     grid-template-columns: repeat(auto-fit, minmax(650px, 1fr));
   }
 }
-
-
 </style>
