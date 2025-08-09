@@ -53,7 +53,6 @@ export default {
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
-  /* FIX: Zorg dat elke card zijn eigen ruimte behoudt */
   align-self: start;
 }
 
@@ -95,7 +94,7 @@ export default {
 }
 
 .card-body {
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   color: #333;
   line-height: 1.6;
   padding-top: 8px;
