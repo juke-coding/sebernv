@@ -14,7 +14,7 @@
         <a href="#" class="social-icon" :aria-label="$t('footer.social.linkedin')">
           <font-awesome-icon :icon="['fab', 'linkedin']" />
         </a>
-        <a href="#" class="social-icon" :aria-label="$t('footer.social.facebook')">
+        <a href="https://www.facebook.com/people/IMMO-SEBER-NV/61579155524890/" class="social-icon" :aria-label="$t('footer.social.facebook')" target="_blank" rel="noopener noreferrer">
           <font-awesome-icon :icon="['fab', 'facebook']" />
         </a>
       </div>

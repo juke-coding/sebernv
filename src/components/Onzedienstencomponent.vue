@@ -27,7 +27,7 @@ export default {
           altKey: 'services.items.rental.alt'
         },
         {
-          image: new URL('@/assets/elegant-building-supervisor-talking-builders-outside.jpg', import.meta.url).href,
+          image: new URL('@/assets/FotoIsabelleDeur.jpg', import.meta.url).href,
           titleKey: 'services.items.construction.title',
           altKey: 'services.items.construction.alt'
         },
