@@ -118,7 +118,7 @@ const safeTranslate = (key) => t(key) || key
 
 // SEO meta
 useHead({
-  title: 'Contact | Immo Seber nv',
+  title: 'Immo Seber nv',
   meta: [
     { name: 'description', content: 'Neem contact op met Immo Seber nv in Diest voor plaatsbeschrijvingen en opmetingen.' },
     { name: 'keywords', content: 'contact, immo, plaatsbeschrijving, opmetingen, Diest' },
