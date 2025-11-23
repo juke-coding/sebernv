@@ -1,5 +1,4 @@
 <template>
-  <!-- Template blijft exact hetzelfde -->
   <div class="services-container">
     <h2 class="services-title">{{ $t('services.title') }}</h2>
     <p class="services-description">{{ $t('services.description') }}</p>
@@ -15,31 +14,50 @@
   </div>
 </template>
 
-<script>
-export default {
-  name: 'OurServices',
-  data() {
-    return {
-      services: [
-        {
-          image: new URL('@/assets/hand-holding-key-outdoors.jpg', import.meta.url).href,
-          titleKey: 'services.items.rental.title',
-          altKey: 'services.items.rental.alt'
-        },
-        {
-          image: new URL('@/assets/FotoIsabelleDeur.jpg', import.meta.url).href,
-          titleKey: 'services.items.construction.title',
-          altKey: 'services.items.construction.alt'
-        },
-        {
-          image: new URL('@/assets/table-with-blueprints-hands-holding-pencils.jpg', import.meta.url).href,
-          titleKey: 'services.items.marketing.title',
-          altKey: 'services.items.marketing.alt'
-        }
-      ]
-    };
+<script setup>
+import { useHead } from '@vueuse/head'
+
+// SEO meta tags
+useHead({
+  title: 'Onze Diensten | Immo Seber nv',
+  meta: [
+    {
+      name: 'description',
+      content: 'Ontdek de professionele diensten van Immo Seber nv: vastgoedverhuur, bouwprojecten en marketingoplossingen. Persoonlijke begeleiding en kwaliteit verzekerd.'
+    },
+    {
+      name: 'keywords',
+      content: 'diensten, vastgoedverhuur, bouwprojecten, marketing, Immo Seber, Diest, plaatsbeschrijving'
+    },
+    { property: 'og:title', content: 'Onze Diensten | Immo Seber nv' },
+    { property: 'og:description', content: 'Bekijk de uitgebreide diensten van Immo Seber nv: verhuur, bouwprojecten en marketing met persoonlijke begeleiding.' },
+    { property: 'og:type', content: 'website' },
+    { property: 'og:image', content: '/social-preview-services.jpg' },
+    { property: 'og:url', content: 'https://www.immoseber.be/diensten' }
+  ],
+  link: [
+    { rel: 'canonical', href: 'https://www.immoseber.be/diensten' }
+  ]
+})
+
+// Services data
+const services = [
+  {
+    image: new URL('@/assets/hand-holding-key-outdoors.jpg', import.meta.url).href,
+    titleKey: 'services.items.rental.title',
+    altKey: 'services.items.rental.alt'
+  },
+  {
+    image: new URL('@/assets/FotoIsabelleDeur.jpg', import.meta.url).href,
+    titleKey: 'services.items.construction.title',
+    altKey: 'services.items.construction.alt'
+  },
+  {
+    image: new URL('@/assets/table-with-blueprints-hands-holding-pencils.jpg', import.meta.url).href,
+    titleKey: 'services.items.marketing.title',
+    altKey: 'services.items.marketing.alt'
   }
-};
+]
 </script>
 
 <style scoped>

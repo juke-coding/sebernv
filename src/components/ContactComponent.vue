@@ -89,113 +89,78 @@
   </div>
 </template>
 
-<script>
-import emailjs from '@emailjs/browser';
 
-export default {
-  name: 'ContactComponent',
-  data() {
-    return {
-      formData: {
-        name: '',
-        lastname: '',
-        email: '',
-        phone: '',
-        address: '',
-        subject: '',
-        message: ''
-      },
-      isLoading: false,
-      hasError: false
-    };
-  },
-  methods: {
-    safeTranslate(key) {
-      try {
-        return this.$t(key) || key;
-      } catch {
-        return key;
-      }
-    },
+<script setup>
+import { ref, reactive } from 'vue'
+import { useI18n } from 'vue-i18n'
+import emailjs from '@emailjs/browser'
+import NavbarComponent from "@/components/Navbarcomponent.vue"
+import FooterComponent from "@/components/Footercomponent.vue"
+import { useHead } from '@vueuse/head'
 
-    async sendEmail() {
-      this.isLoading = true;
-      this.hasError = false;
+// Reactive data
+const formData = reactive({
+  name: '',
+  lastname: '',
+  email: '',
+  phone: '',
+  address: '',
+  subject: '',
+  message: ''
+})
 
-      try {
-        const templateParams = {
-          name: this.formData.name,
-          lastname: this.formData.lastname,
-          email: this.formData.email,
-          phone: this.formData.phone,
-          address: this.formData.address,
-          subject: this.formData.subject,
-          message: this.formData.message
-        };
+const isLoading = ref(false)
+const hasError = ref(false)
 
-        if (!this.validateForm()) {
-          return;
-        }
+// Translation
+const { t } = useI18n()
+const safeTranslate = (key) => t(key) || key
 
-        const response = await emailjs.send(
-            import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_l2ljj4f',
-            import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_v6k6vx4',
-            templateParams,
-            import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'RHYx2vJiXKjoxS_81'
-        );
+// SEO meta
+useHead({
+  title: 'Contact | Immo Seber nv',
+  meta: [
+    { name: 'description', content: 'Neem contact op met Immo Seber nv in Diest voor plaatsbeschrijvingen en opmetingen.' },
+    { name: 'keywords', content: 'contact, immo, plaatsbeschrijving, opmetingen, Diest' },
+    { property: 'og:title', content: 'Contact | Immo Seber nv' },
+    { property: 'og:description', content: 'Contacteer Immo Seber nv voor plaatsbeschrijvingen en opmetingen.' },
+    { property: 'og:type', content: 'website' }
+  ]
+})
 
-        if (response.status === 200) {
-          this.showSuccess();
-          this.resetForm();
-        }
-      } catch (error) {
-        console.error('EmailJS error:', error);
-        this.showError();
-        this.hasError = true;
-      } finally {
-        this.isLoading = false;
-      }
-    },
+// Methods
+const sendEmail = async () => {
+  isLoading.value = true
+  hasError.value = false
 
-    validateForm() {
-      if (!this.formData.email || !this.formData.name) {
-        alert(this.safeTranslate('contactForm.validationError'));
-        return false;
-      }
-      return true;
-    },
-
-    showSuccess() {
-      alert(this.safeTranslate('contactForm.successMessage'));
-    },
-
-    showError() {
-      alert(this.safeTranslate('contactForm.errorMessage'));
-    },
-
-    resetForm() {
-      this.formData = {
-        name: '',
-        lastname: '',
-        email: '',
-        phone: '',
-        address: '',
-        subject: '',
-        message: ''
-      };
-    }
-  },
-  mounted() {
-    console.log('ContactComponent mounted');
-    console.log('EmailJS available:', typeof emailjs !== 'undefined');
-    console.log('Environment:', {
-      service: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-      template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-      key: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-    });
+  if (!formData.email || !formData.name) {
+    alert(safeTranslate('contactForm.validationError'))
+    isLoading.value = false
+    return
   }
-};
+
+  try {
+    const response = await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        { ...formData },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+    )
+
+    if (response.status === 200) {
+      alert(safeTranslate('contactForm.successMessage'))
+      Object.keys(formData).forEach(key => formData[key] = '')
+    }
+  } catch (err) {
+    console.error(err)
+    alert(safeTranslate('contactForm.errorMessage'))
+    hasError.value = true
+  } finally {
+    isLoading.value = false
+  }
+}
 </script>
+
 
 <style scoped>
 .contact-container {
