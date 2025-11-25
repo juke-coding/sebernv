@@ -94,9 +94,6 @@
 import { ref, reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import emailjs from '@emailjs/browser'
-import NavbarComponent from "@/components/Navbarcomponent.vue"
-import FooterComponent from "@/components/Footercomponent.vue"
-import { useHead } from '@vueuse/head'
 
 // Reactive data
 const formData = reactive({
@@ -117,16 +114,6 @@ const { t } = useI18n()
 const safeTranslate = (key) => t(key) || key
 
 // SEO meta
-useHead({
-  title: 'Immo Seber nv',
-  meta: [
-    { name: 'description', content: 'Neem contact op met Immo Seber nv in Diest voor plaatsbeschrijvingen en opmetingen.' },
-    { name: 'keywords', content: 'contact, immo, plaatsbeschrijving, opmetingen, Diest' },
-    { property: 'og:title', content: 'Contact | Immo Seber nv' },
-    { property: 'og:description', content: 'Contacteer Immo Seber nv voor plaatsbeschrijvingen en opmetingen.' },
-    { property: 'og:type', content: 'website' }
-  ]
-})
 
 // Methods
 const sendEmail = async () => {

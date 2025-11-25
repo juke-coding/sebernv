@@ -33,15 +33,15 @@ import ButtonCardGroup from "@/components/ButtonCardGroup.vue";
 
 // ✅ SEO Meta Tags
 useHead({
-  title: 'Plaatsbeschrijving & Opmetingen in Diest | Professioneel Vastgoedadvies',
+  title: 'Plaatsbeschrijving & Opmetingen Diest | Vastgoedexpert',
   meta: [
     {
       name: 'description',
-      content: 'Professionele plaatsbeschrijvingen en opmetingen in Diest (3293). Betrouwbaar, snel en nauwkeurig voor verhuur, verkoop en vastgoedmarketing.'
+      content: 'Professionele plaatsbeschrijvingen en nauwkeurige opmetingen in Diest. Snel, betrouwbaar en ideaal voor verhuur, verkoop en vastgoedadvies.'
     },
     {
       name: 'keywords',
-      content: 'plaatsbeschrijving, opmetingen, immo Diest, vastgoed, verhuur, verkoop, woning opmeten, vastgoedmarketing'
+      content: 'plaatsbeschrijving Diest, opmetingen Diest, immo Diest, vastgoedexpert Diest, woning opmeten'
     },
     // Open Graph
     {
@@ -50,11 +50,11 @@ useHead({
     },
     {
       property: 'og:description',
-      content: 'Vastgoedexpert in Diest voor professionele plaatsbeschrijvingen en nauwkeurige opmetingen.'
+      content: 'Professioneel verslag, opmetingen en plaatsbeschrijvingen voor verhuur, verkoop en vastgoedbeheer in Diest.'
     },
     {
       property: 'og:image',
-      content: 'src/assets/logo.png'
+      content: 'https://immosads.com/assets/hand-holding-key-outdoors.jpg'
     },
     {
       property: 'og:type',
@@ -62,8 +62,9 @@ useHead({
     },
     {
       property: 'og:url',
-      content: '/'
+      content: 'https://immosads.com/'
     }
   ]
 })
+
 </script>
