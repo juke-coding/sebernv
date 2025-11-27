@@ -45,17 +45,17 @@ const services = [
   {
     image: new URL('@/assets/hand-holding-key-outdoors.jpg', import.meta.url).href,
     titleKey: 'services.items.rental.title',
-    altKey: 'services.items.rental.alt'
+    alt: 'Vastgoedverhuur diensten Immo Seber - Professionele verhuur van appartementen en panden in Diest'
   },
   {
     image: new URL('@/assets/FotoIsabelleDeur.jpg', import.meta.url).href,
     titleKey: 'services.items.construction.title',
-    altKey: 'services.items.construction.alt'
+    alt: 'Bouwprojecten en plaatsbeschrijvingen Diest - Professionele opmetingen en expertise door Immo Seber'
   },
   {
     image: new URL('@/assets/table-with-blueprints-hands-holding-pencils.jpg', import.meta.url).href,
     titleKey: 'services.items.marketing.title',
-    altKey: 'services.items.marketing.alt'
+    alt: 'Marketing en vastgoedadvies - Strategische begeleiding voor vastgoed in Diest en omgeving'
   }
 ]
 </script>
