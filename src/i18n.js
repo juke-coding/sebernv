@@ -14,7 +14,7 @@ const messages = {
         linkedin: "LinkedIn"
       },
       rightsReserved: "All Rights Reserved",
-      builtBy: "Built by {company} with"
+      builtBy: "Built by {company}"
     },
     navbar: {
       logoAlt: "Company Logo",
@@ -289,7 +289,7 @@ const messages = {
         linkedin: "LinkedIn"
       },
       rightsReserved: "Alle rechten voorbehouden",
-      builtBy: "Gebouwd door {company} met"
+      builtBy: "Gebouwd door {company}"
     },
     navbar: {
       logoAlt: "Bedrijfslogo",
@@ -563,7 +563,7 @@ const messages = {
         linkedin: "LinkedIn"
       },
       rightsReserved: "Tous droits réservés",
-      builtBy: "Développé par {company} avec"
+      builtBy: "Développé par {company}"
     },
     navbar: {
       logoAlt: "Logo de l'entreprise",

@@ -27,10 +27,19 @@
 
     <!-- Derde rij: Built by Juke met een hartje -->
     <div class="footer-row third-row">
-      <p class="built-by">{{ $t('footer.builtBy', { company: 'Juke' }) }}
-        <font-awesome-icon :icon="['fas', 'heart']" class="heart" />
+      <p class="built-by">
+        {{ $t('footer.builtBy') }}
+        <a
+            href="https://jukecoding.be"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+          JukeCoding
+          <font-awesome-icon :icon="['fas', 'heart']" class="heart" />
+        </a>
       </p>
     </div>
+
   </footer>
 </template>
 
